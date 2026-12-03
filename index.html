@@ -80,14 +80,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg .ti .bdg{position:absolute;top:-7px;inset-inline-end:-9px;margin:0;line-height:16px;min-width:16px;text-align:center;padding:0 4px;font-size:10px}
 main.wrap{position:relative;z-index:2;padding:10px 16px calc(100px + env(safe-area-inset-bottom,0px))}
 /* players */
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pl{display:flex;align-items:center;gap:10px;min-height:86px;padding:10px;border:1px solid var(--ln);background:linear-gradient(160deg,var(--s1),color-mix(in srgb,var(--s1) 72%,var(--bg)));border-radius:20px;text-align:right;position:relative;width:100%;box-shadow:inset 0 1px 0 var(--hl),0 10px 20px -14px var(--sh)}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pl{display:flex;align-items:center;gap:10px;min-height:68px;padding:6px 10px;border:1px solid var(--ln);background:linear-gradient(160deg,var(--s1),color-mix(in srgb,var(--s1) 72%,var(--bg)));border-radius:20px;text-align:right;position:relative;width:100%;box-shadow:inset 0 1px 0 var(--hl),0 10px 20px -14px var(--sh)}
 .pl[data-s="c"]{--bc:var(--c)}.pl[data-s="m"]{--bc:var(--m)}.pl[data-s="i"]{--bc:var(--i)}
 .pl[data-s]{border-color:color-mix(in srgb,var(--bc) 38%,var(--ln))}
-.band{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--f);color:var(--bc,var(--ac));background:var(--s2);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--bc,var(--ac)) 30%,transparent),color-mix(in srgb,var(--bc,var(--ac)) 8%,transparent));border:2px solid var(--bc,var(--ac));box-shadow:0 0 0 4px color-mix(in srgb,var(--bc,var(--ac)) 12%,transparent),0 0 14px -2px color-mix(in srgb,var(--bc,var(--ac)) 55%,transparent)}
+/* ستون چپ قرینه‌ی ستون راست: دایره در لبه‌ی بیرونی، سمت چپ اسم */
+.pl[data-col="l"]{flex-direction:row-reverse;text-align:left}
+.pl[data-col="l"] .tg{justify-content:flex-end}
+.pl[data-col="l"] .heat,.pl[data-col="l"] .dcb{left:auto;right:12px}
+.band{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--f);color:var(--bc,var(--ac));background:var(--s2);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--bc,var(--ac)) 30%,transparent),color-mix(in srgb,var(--bc,var(--ac)) 8%,transparent));border:2px solid var(--bc,var(--ac));box-shadow:0 0 0 4px color-mix(in srgb,var(--bc,var(--ac)) 12%,transparent),0 0 14px -2px color-mix(in srgb,var(--bc,var(--ac)) 55%,transparent)}
 .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm{font-weight:800;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.6}
+.pl{height:84px;min-height:84px;overflow:hidden}
+.pl .bd{max-height:100%;overflow:hidden;gap:2px}
+.pl .nm{font-size:15px;line-height:22px;flex:none}
+.pl:has(.t){padding-top:18px;padding-bottom:4px}
+.pl:has(.t) .nm{display:block;white-space:nowrap;text-overflow:ellipsis}
+.pl .tg{gap:2px 3px;max-height:32px;overflow:hidden;align-content:flex-start;flex:none}
+.pl .t{font-size:9.5px;line-height:15px;height:15px;padding:0 6px;border-radius:8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pl>.dcb{top:5px;bottom:auto;left:42px;padding:2px 6px;font-size:10px}.pl>.dcb svg{width:11px;height:11px}.pl[data-col="l"]>.dcb{left:auto;right:42px}
+@media(max-width:380px){.pl{gap:7px;padding-left:8px;padding-right:8px}.pl .band{width:38px;height:38px;font-size:18px}}
 .tg{display:flex;flex-wrap:wrap;gap:4px}
+.t[hidden]{display:none!important}
 .t{font-size:11.5px;font-weight:700;padding:0 8px;border-radius:9px;background:var(--s2);color:var(--mu)}
 .t.s1{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}.t.s2{background:color-mix(in srgb,var(--m) 18%,transparent);color:var(--m)}
 .heat{position:absolute;left:12px;top:11px;display:flex;gap:3px}.heat i{width:6px;height:6px;border-radius:50%;background:var(--ln)}
@@ -109,6 +123,8 @@ html:not([data-theme="dark"]) .ib.pr,html:not([data-theme="dark"]) .chip.pri,htm
 .pb{display:flex;gap:8px;align-items:center}.pb+.pb{margin-top:8px}.pb .mu{font-size:14px;margin-inline-start:auto}
 .br{flex:1;min-height:46px;border-radius:23px;border:1.5px solid var(--ln);font-weight:800;font-size:14px}.br.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
 /* log */
+.lgb{display:flex;gap:10px;margin-bottom:14px}.lgb .chip{flex:1}
+.in.miss{border-color:var(--m);box-shadow:0 0 0 2px color-mix(in srgb,var(--m) 35%,transparent)}.win.miss .chip{border-color:var(--m)}
 .tl{position:relative;padding-inline-start:20px}.tl::before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gl),transparent)}
 .ph-h{margin:20px 0 10px;font:700 22px var(--dp);color:var(--ac);position:relative}.ph-h::before{content:"";position:absolute;right:-20px;top:14px;width:11px;height:11px;transform:rotate(45deg);background:var(--gr)}
 .lr{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:9px 12px;margin-bottom:8px;box-shadow:inset 0 1px 0 var(--hl)}
@@ -136,26 +152,33 @@ canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--gl);disp
 .sh h3{margin:0;font:700 28px/1.3 var(--dp)}.sh .row{display:flex;align-items:center;justify-content:space-between}
 .sub{color:var(--ac);font-size:13px;font-weight:800;margin:18px 0 8px;display:flex;align-items:center;gap:8px}.sub::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gr);flex:none}
 .ag{display:grid;gap:8px;grid-template-columns:repeat(var(--n,2),1fr)}
-.act{min-height:62px;border-radius:18px;border:1.5px solid var(--ln);background:color-mix(in srgb,var(--s1) 80%,transparent);padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:inset 0 1px 0 var(--hl)}
+.act{min-height:56px;border-radius:16px;font-size:.94em;border:1.5px solid var(--ln);background:color-mix(in srgb,var(--s1) 80%,transparent);padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:inset 0 1px 0 var(--hl)}
 .act:active{transform:scale(.97)}
-.act small{font-weight:500;font-size:11.5px;color:var(--mu);text-align:center;line-height:1.3}
+.act small{font-weight:500;font-size:11px;color:var(--mu);text-align:center;line-height:1.3}
 .act.s1{border-color:var(--gl)}.act.s2{border-color:color-mix(in srgb,var(--m) 55%,transparent);color:var(--m)}
 .rs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.rs .chip{min-height:40px;font-size:13.5px;flex:none}
 .stp{display:flex;align-items:center;gap:12px}.stp button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gl);font-size:22px;font-weight:800}.stp output{font:700 30px var(--dp);min-width:44px;text-align:center}
 .sw{display:flex;gap:12px}.sw button{width:46px;height:46px;border-radius:50%;background:var(--c1);border:3px solid transparent;box-shadow:inset 0 1px 0 #fff6}.sw .on{border-color:var(--tx)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:22px;padding:11px 18px;display:flex;gap:14px;align-items:center;font-weight:700;max-width:92vw;box-shadow:0 14px 30px -10px #000a}
+.toast.under{z-index:19}
+.endb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:8px;height:50px;padding:0 24px;border:1.5px solid var(--ac);border-radius:99px;background:var(--s1);color:var(--tx);font:800 15px var(--f);white-space:nowrap;box-shadow:0 10px 24px -10px #000a}.endb:active{transform:translateX(-50%) scale(.97)}.endb .ic{width:20px;height:20px;color:var(--ac)}.endb[hidden]{display:none}.endb.done{border-color:var(--gl);color:var(--mu)}
+html.has-end main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.ews{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.ew{min-height:56px;border-radius:16px;border:1px solid var(--gl);font:800 15px var(--f);color:var(--tx)}.ew.c{--cc:var(--c)}.ew.m{--cc:var(--m)}.ew.i{--cc:var(--i)}.ew.on{border:2px solid var(--cc);color:var(--cc);background:color-mix(in srgb,var(--cc) 16%,transparent)}
 .toast button{color:var(--a0);font-weight:800;text-decoration:underline}
 .shot{position:fixed;inset:0;z-index:40;background:#000e;overflow:auto;padding:16px;text-align:center;color:#fff}.shot img{width:100%;max-width:520px;border-radius:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pt{margin-bottom:12px}.ptb{width:100%;min-height:52px;font-size:15px}
 .pt.on{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:5;padding:10px;border-radius:24px;border:1px solid var(--gl);background:color-mix(in srgb,var(--s1) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px -14px var(--sh)}
-.tally{padding:16px 16px 14px;margin-bottom:12px;border-radius:26px;border:1px solid var(--gl);background:linear-gradient(160deg,var(--s1),color-mix(in srgb,var(--s1) 70%,var(--bg)));box-shadow:inset 0 1px 0 var(--hl),0 14px 30px -18px var(--sh)}
-.ty{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ty .al b{font-size:52px}.sd3{display:flex;gap:8px}
-.sc{min-width:60px;text-align:center;padding:8px 6px;border-radius:18px;border:1px solid var(--ln);background:var(--s2);border-color:color-mix(in srgb,var(--cc) 42%,var(--ln));background:color-mix(in srgb,var(--cc) 10%,transparent)}
-.sc b{display:block;font-size:22px;line-height:1.2;color:var(--cc)}.sc small{font-size:11.5px;color:var(--mu);white-space:nowrap}
-.sc.c{--cc:var(--c)}.sc.m{--cc:var(--m)}.sc.i{--cc:var(--i)}.sc.u{--cc:var(--mu)}
-.tally .bar{margin-top:14px;height:8px}.tally .out{margin:10px 0 0;color:var(--mu);font-size:13.5px;text-align:center}
+.tally{position:relative;overflow:hidden;padding:0;margin-bottom:10px;border-radius:16px;border:1px solid var(--gl);background:linear-gradient(160deg,var(--s1),color-mix(in srgb,var(--s1) 70%,var(--bg)));box-shadow:inset 0 1px 0 var(--hl),0 10px 22px -16px var(--sh)}
+.mtr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 11px}
+.mtv{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.mtv b{font:800 20px/1.2 var(--f);color:var(--ac)}.mtv small{font-size:12px;color:var(--mu)}
+.mtc{display:flex;align-items:center;gap:12px}
+.mtk{display:flex;align-items:center;gap:5px;white-space:nowrap;font:800 15px/1.2 var(--f);color:var(--cc)}
+.mtk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc);box-shadow:0 0 6px color-mix(in srgb,var(--cc) 60%,transparent)}
+.mtk small{font-size:11.5px;font-weight:400;color:var(--mu)}
+.mtk.c{--cc:var(--c)}.mtk.m{--cc:var(--m)}.mtk.i{--cc:var(--i)}.mtk.u{--cc:var(--mu)}
+.tally .bar{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0;gap:0}
 .sp{display:none}
 :root{--day-a:#f6dca0;--day-b:#d7a443;--day-fg:#2e1b04;--day-glow:#ffb43a;--night-a:#1c2352;--night-b:#3d4a96;--night-fg:#eef0ff;--night-glow:#c4ceff;--hero-fg:var(--day-fg);--hero-glow:var(--day-glow);--hero-a:var(--day-a);--hero-glass:#00000012}
 :root[data-theme="dark"]{--day-a:#4b3418;--day-b:#93601f;--day-fg:#fff4de;--day-glow:#ffd27a;--night-a:#0d112c;--night-b:#27346f;--night-fg:#e9edff;--night-glow:#aab8ff;--hero-glass:#ffffff26}
@@ -222,7 +245,7 @@ canvas{width:100%;height:auto;border-radius:18px;border:1px solid var(--gl);disp
 .fab.new{animation:sdPulse 2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.fab.new{animation:none}}
 .hlp details{border:1px solid var(--ln);border-radius:18px;background:var(--s2);padding:12px 14px;margin:8px 0}.hlp summary{font-weight:800;cursor:pointer;font-size:15px}.hlp .hb{margin-top:8px;line-height:2;color:var(--tx);font-size:14px}.hlp ol{margin:0;padding-inline-start:20px}.hlp .hgo{margin-top:12px;width:100%}.hint.hint{outline:3px solid var(--ac);outline-offset:4px;animation:hintp .9s ease-in-out 5}@keyframes hintp{50%{outline-offset:9px}}
-.act.s2.soft{border-color:#e08a3c88;color:#e08a3c}.act.s2.hard{background:color-mix(in srgb,var(--m) 12%,transparent)}
+.act.s2.soft{border-color:#e08a3c88;color:#e08a3c}.act.wide{grid-column:1/-1}.rgo:disabled{opacity:.45;cursor:default}.act.s2.hard{background:color-mix(in srgb,var(--m) 12%,transparent)}
 .rwarn{margin-top:10px;font-size:12.5px;line-height:1.7;color:#e08a3c;background:color-mix(in srgb,#e08a3c 14%,transparent);padding:8px 12px;border-radius:12px}
 .rcf{margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--m) 14%,transparent);color:var(--m);font-size:13px;line-height:1.7}
 .rgo{width:100%;min-height:52px;border-radius:26px;font:inherit;font-size:16px;font-weight:800;margin-top:16px;background:var(--gr);color:var(--on);border:1px solid transparent;cursor:pointer}.rgo.hard{background:var(--m);color:#fff}
@@ -291,7 +314,7 @@ html .ib.pr.armed{background:var(--m);border-color:transparent;color:#fff;box-sh
 /* ===== لابی / صفحه‌ی خوش‌آمد ===== */
 #lobby{display:none;position:fixed;inset:0;z-index:18;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 22px);background:radial-gradient(70% 42% at 50% 40%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 72%),radial-gradient(120% 80% at 50% 50%,var(--s1),var(--bg) 78%)}
 html.lobby-on #lobby{display:flex}
-html.lobby-on .top,html.lobby-on .stk,html.lobby-on main,html.lobby-on .dock,html.lobby-on .fab,html.lobby-on .orbtn{display:none}
+html.lobby-on .top,html.lobby-on .stk,html.lobby-on main,html.lobby-on .dock,html.lobby-on .fab,html.lobby-on .orbtn,html.lobby-on .endb{display:none}
 #lobby .lb-orb{position:absolute;left:50%;top:38%;width:min(150vw,720px);height:min(150vw,720px);margin:calc(min(150vw,720px)/-2) 0 0 calc(min(150vw,720px)/-2);pointer-events:none;overflow:visible}
 #lobby .lb-orb .spin{animation:lbSpin 140s linear infinite;transform-origin:0 0}
 #lobby .lb-orb .or{fill:none;stroke:var(--ac);stroke-width:1.1;opacity:.55}
@@ -333,7 +356,7 @@ html::after{background:var(--ac);opacity:.24;-webkit-mask:url("data:image/svg+xm
 html:not([data-theme="dark"])::before{opacity:.8}html:not([data-theme="dark"])::after{opacity:.3}
 
 .act.del{border-color:color-mix(in srgb,var(--m) 60%,transparent);color:var(--m);background:color-mix(in srgb,var(--m) 8%,transparent)}
-.sp{display:flex;gap:6px;min-width:0}.sp .del{flex:1;min-width:0;padding:8px 4px}.sp .del b{font-size:13.5px;line-height:1.35}.sp .plus{flex:0 0 32px;min-height:62px;padding:0;font-size:20px;border-color:var(--gl);color:var(--ac)}
+.sp{display:flex;gap:6px;min-width:0}.sp .del{flex:1;min-width:0;padding:8px 4px}.sp .del b{font-size:13.5px;line-height:1.35}.sp .plus{flex:0 0 32px;min-height:56px;padding:0;font-size:20px;border-color:var(--gl);color:var(--ac)}
 .mf{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:10px;color:var(--mu);font-size:13px;font-weight:600;letter-spacing:.02em}
 .mf i{width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--ac));opacity:.7}.mf i:last-child{transform:scaleX(-1)}
 .abt{position:relative;margin:-8px auto 0;max-width:360px}.abt svg{width:100%;height:auto;overflow:visible}
@@ -379,17 +402,18 @@ html:not([data-theme="dark"])::before{opacity:.8}html:not([data-theme="dark"])::
 <div class="stk"><div class="wrap"><nav class="seg" id="tabs"></nav></div></div>
 <main class="wrap">
  <section id="v-players"><div class="tally" id="tally"></div><div class="pt" id="pt"></div><div class="pg" id="pg"></div></section>
- <section id="v-log" hidden><div id="ll"></div></section>
+ <section id="v-log" hidden><div class="lgb" id="lgb"><button class="chip pri" id="lgh" type="button">ارسال عکس لاگ</button></div><div id="ll"></div></section>
  <section id="v-report" hidden>
+  <div class="lgb"><button class="chip pri" id="save" type="button">ارسال عکس گزارش</button></div>
   <div class="g2" id="fl"></div>
   <div class="sub" style="margin-top:14px">ساید برنده</div><div class="win" id="win"></div>
   <div class="sect">موارد پایانی</div><div class="g2" id="ef"></div>
   <div class="sect">عکس گزارش</div><canvas id="cv"></canvas>
-  <div style="margin-top:12px"><button class="chip pri" id="save" style="width:100%">ذخیره / ارسال عکس</button></div>
  </section>
 </main>
 <div id="wz" hidden></div>
 <div class="scrim" id="scrim" hidden><div class="sheet sh" id="sheet"></div></div>
+<button class="endb" id="endb" type="button" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>اتمام بازی</span></button>
 <div class="toast" id="toast" hidden></div>
 <script>
 (()=>{
@@ -397,9 +421,10 @@ if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRec
 const KEY='md2-state',$=s=>document.querySelector(s),nf=o=>new Intl.NumberFormat('fa-IR',Object.assign({useGrouping:false},o));
 const fa=n=>nf().format(n),pd=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ACTS=[{k:'rec',n:'توصیه',s:1},{k:'note',n:'تذکر',s:1},{k:'warn',n:'اخطار',s:1},{k:'susp',n:'تعلیق حق رأی',s:2},{k:'sil',n:'سکوت انضباطی',s:2,sub:'سکوت در همان روز'},{k:'kill',n:'کشتن',s:2,sub:'اخراج سریع، بدون ثبت در پروفایل'},{k:'kick',n:'کیک',s:2,sub:'اخراج لحظه‌ای، با ثبت در پروفایل'},{k:'dc',n:'دیس‌کانکت',s:0}];
-const AM={};ACTS.forEach(a=>AM[a.k]=a);AM.night={n:'کشته در شب',s:2};AM.vote={n:'اجماع روز',s:2};AM.back={n:'برگشت به بازی',s:0};
-const OUTA=['kill','kick','night','vote','back'],SD={c:'🟢',m:'🔴',i:'🟤'},SN={c:'شهروند',m:'مافیا',i:'مستقل'};
+const ACTS=[{k:'rec',n:'توصیه',s:1},{k:'note',n:'تذکر',s:1},{k:'warn',n:'اخطار',s:1},{k:'susp',n:'تعلیق حق رأی',s:2},{k:'sil',n:'سکوت انضباطی',s:2,sub:'سکوت در همان روز'},{k:'dq',n:'اخراج انضباطی',s:2,sub:'خروج از بازی · نوشتن دلیل لازم است'},{k:'dc',n:'دیس‌کانکت',s:0}];
+const AM={};ACTS.forEach(a=>AM[a.k]=a);AM.night={n:'کشته شب',s:2};AM.dayk={n:'کشته روز',s:2};AM.vote={n:'اجماع روز',s:2};AM.back={n:'برگشت به بازی',s:0};AM.kill={n:'کشتن',s:2};AM.kick={n:'کیک',s:2};
+const HARD=['dq','kill','kick'];
+const OUTA=['dq','kill','kick','night','dayk','vote','dc','back'],SD={c:'🟢',m:'🔴',i:'🟤'},SN={c:'شهروند',m:'مافیا',i:'مستقل'};
 const REASONS=['توهین','اکت ممتد','اطلاق نقش','چسباندن نقش','سلب نقش','درخواست اخراج از بازی'];
 const TABS=[['players','پلیرها'],['log','لاگ'],['report','گزارش']];
 const TI={players:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.3 4 4.8"/>',log:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',report:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'};
@@ -418,14 +443,14 @@ let S=load(),LOBBY=1,lbArm=false,lbT,cur=null,paint=false,brush='m',tt;
 const hasI=()=>S.hasInd!==undefined?!!S.hasInd:S.players.some(p=>p.side==='i'),sidesOn=()=>hasI()?['c','m','i']:['c','m'],indOwner=p=>S.players.find(q=>q.side==='i'&&q!==p);
 const save=()=>store(KEY,JSON.stringify(S));
 const pl=l=>l.n===0?(l.t==='day'?'روز معارفه':'شب معارفه'):(l.t==='day'?'روز ':'شب ')+fa(l.n),nameOf=id=>{const p=S.players.find(x=>x.id===id);return p?p.name:'—'},mk=id=>{const p=S.players.find(x=>x.id===id);return p&&SD[p.side]?SD[p.side]+' ':''};
-function toast(m,undo){const e=$('#toast');e.innerHTML='';const s=document.createElement('span');s.textContent=m;e.append(s);if(undo){const b=document.createElement('button');b.textContent='برگردان';b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?6000:3200)}
+function toast(m,undo){const e=$('#toast');e.classList.remove('under');e.innerHTML='';const s=document.createElement('span');s.textContent=m;e.append(s);if(undo){const b=document.createElement('button');b.textContent='برگردان';b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?6000:3200)}
 function stats(id){const es=S.log.filter(e=>e.pid===id),c={};es.forEach(e=>c[e.act]=(c[e.act]||0)+1);const last=[...es].reverse().find(e=>OUTA.includes(e.act));return{c,out:last&&last.act!=='back'?last:null}}
-const outL=e=>{const P=e.ph.replace(/ /g,'\u00a0');return e.act==='night'?'کشته در '+P:e.act==='vote'?'اجماع در '+P:(e.act==='kill'?'اخراج سریع':'کیک')+' · '+P};
+const outL=e=>{const P=e.ph.replace(/ /g,'\u00a0');return (e.act==='night'||e.act==='dayk')?'کشته در '+P:e.act==='vote'?'اجماع در '+P:e.act==='dc'?'دیس‌کانکت در '+P:(e.act==='dq'?'اخراج انضباطی':e.act==='kill'?'اخراج سریع':'کیک')+' · '+P};
 const heat=(c,o)=>o?0:(c.warn>=2||c.susp||c.sil)?3:c.warn?2:(c.note||c.rec)?1:0;
 const DCI='<svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M19 12.9a10 10 0 0 0-2-1.5"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M22 8.8a15 15 0 0 0-11.3-3.8"/><path d="m2 2 20 20"/></svg>';
 const dcb=(c,x)=>c.dc?`<span class="dcb${x?' in':''}" title="دیس‌کانکت" aria-label="دیس‌کانکت">${DCI}${c.dc>1?fa(c.dc):''}</span>`:'';
-const tags=(c,o)=>ACTS.filter(a=>a.k!=='dc'&&c[a.k]&&!(o&&a.k===o.act)).map(a=>`<span class="t s${a.s}">${a.n}${c[a.k]>1?' ×'+fa(c[a.k]):''}</span>`).join('');
-function record(pid,act,note){if(!S.info.start){S.info.start=hm();$('#start').value=S.info.start}const e={id:S.uid++,pid,act,note:note||'',time:pd(hm()),ph:pl(S.phase)};S.log.push(e);save();renderAll();return e}
+const tags=(c,o)=>ACTS.concat([{k:'kill',n:'کشتن',s:2},{k:'kick',n:'کیک',s:2}]).filter(a=>a.k!=='dc'&&c[a.k]&&!(o&&a.k===o.act)).sort((x,y)=>y.s-x.s).map(a=>`<span class="t s${a.s}">${a.n}${c[a.k]>1?' ×'+fa(c[a.k]):''}</span>`).join('');
+function record(pid,act,note){if(!S.info.start){S.info.start=hm();$('#start').value=S.info.start}const e={id:S.uid++,pid,act,note:note||(act==='dc'?'این بازیکن دیس‌کانکت شد':''),time:pd(hm()),ph:pl(S.phase)};S.log.push(e);save();renderAll();return e}
 function removeEntry(id){const i=S.log.findIndex(e=>e.id===id);if(i<0)return;const[e]=S.log.splice(i,1);save();renderAll();return e}
 
 /* header + tabs */
@@ -437,20 +462,59 @@ const CAPAPP=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugi
 let tabStack=[];
 function goTab(k){S.tab=k;save();renderAll();if(k==='report')draw();scrollTo(0,0)}
 function setTab(k){if(k!==S.tab&&$('#scrim').hidden){tabStack.push(S.tab);if(!CAPAPP){try{history.pushState({mdTab:1},'')}catch(e){}}}goTab(k)}
+$('#endb').onclick=()=>S.over?openEndUndo():openEnd();
 $('#nx').onclick=()=>{const p=S.phase;S.phase=p.t==='day'?{t:'night',n:p.n}:{t:'day',n:p.n+1};save();renderTop();toast('فاز: '+pl(S.phase),()=>{S.phase=p;save();renderTop()})};
 $('#pv').onclick=()=>{const p=S.phase,q=p.t==='night'?{t:'day',n:p.n}:p.n>=1?{t:'night',n:p.n-1}:null;if(!q)return;S.phase=q;save();renderTop();toast('فاز: '+pl(q),()=>{S.phase=p;save();renderTop()})};
 
 /* players */
 let OUTSEEN=null;
+function fitTags(){document.querySelectorAll('#pg .tg').forEach(g=>{if(!g.clientHeight)return;g.querySelectorAll('.more').forEach(e=>e.remove());const all=[...g.children];all.forEach(e=>e.hidden=false);if(g.scrollHeight<=g.clientHeight+1)return;const m=document.createElement('span');m.className='t more';g.append(m);let n=0;for(let i=all.length-1;i>0&&g.scrollHeight>g.clientHeight+1;i--){all[i].hidden=true;m.textContent='+'+fa(++n)}})}
+if(window.ResizeObserver)new ResizeObserver(()=>fitTags()).observe($('#pg'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitTags());
 function renderPlayers(){const n=S.players.length,M=Math.floor(n/2),odd=n%2===1;
  const place=i=>{const q=i+1;if(odd&&q===M+1)return'grid-column:1/-1;grid-row:'+q+';justify-self:center;width:calc(50% - 5px)';return q<=M?'grid-column:2;grid-row:'+q:'grid-column:1;grid-row:'+(n-q+1)};
  $('#pg').innerHTML=S.players.map((p,i)=>{const{c,out}=stats(p.id),h=heat(c,out);
-  return `<button class="pl${out?' is-out':''}" data-pid="${p.id}" data-s="${SD[p.side]?p.side:''}" data-h="${h}" style="${place(i)}"><span class="band">${fa(i+1)}</span><span class="bd"><b class="nm">${esc(p.name)}</b><span class="tg">${out?`<span class="t s2">${esc(outL(out))}</span>`:''}${!out&&c.warn>=2?'<span class="t">مرحله دوم؟</span>':''}${tags(c,out)}</span></span><span class="heat">${[1,2,3].map(k=>`<i class="${h>=k?'f':''}"></i>`).join('')}</span>${dcb(c)}</button>`}).join('');
+  return `<button class="pl${out?' is-out':''}" data-pid="${p.id}" data-s="${SD[p.side]?p.side:''}" data-h="${h}"${i<M?' data-col="l"':''} style="${place(i)}"><span class="band">${fa(i+1)}</span><span class="bd"><b class="nm">${esc(p.name)}</b><span class="tg">${out?`<span class="t s2">${esc(outL(out).replace('اخراج انضباطی','اخراج'))}</span>`:''}${!out&&c.warn>=2?'<span class="t">مرحله دوم؟</span>':''}${tags(c,out)}</span></span><span class="heat">${[1,2,3].map(k=>`<i class="${h>=k?'f':''}"></i>`).join('')}</span>${dcb(c)}</button>`}).join('');
  {const now=new Set(S.players.filter(p=>stats(p.id).out).map(p=>p.id));if(OUTSEEN)$('#pg').querySelectorAll('.pl.is-out').forEach(b=>{if(!OUTSEEN.has(+b.dataset.pid)){b.classList.add('just-out');b.addEventListener('animationend',()=>b.classList.remove('just-out'),{once:true})}});OUTSEEN=now}
+ fitTags();
  $('#pg').querySelectorAll('.pl').forEach(b=>b.onclick=()=>{const id=+b.dataset.pid;if(paint){const p=S.players.find(x=>x.id===id);p.side=p.side===brush?'':brush;save();renderAll()}else if(!S.started)toast('برای شروع مدیریت بازی، روی گزینه «شروع بازی» کلیک کنید');else openSheet(id)})}
+/* پایان بازی: فقط دستی؛ دکمه از شروع بازی در تب پلیرها هست و با تأیید گرداننده ثبت می‌شود */
+function endBtn(){const b=$('#endb');if(!b)return;b.hidden=!(S.started&&S.tab==='players');document.documentElement.classList.toggle('has-end',!b.hidden);b.classList.toggle('done',!!S.over);b.querySelector('span').textContent=S.over?'لغو اتمام بازی':'اتمام بازی'}
+function autoWin(){if(hasI())return'';const T={c:0,m:0,'':0};S.players.forEach(p=>{if(!stats(p.id).out)T[SD[p.side]?p.side:'']++});if(T['']||!S.players.some(p=>p.side==='m'))return'';return T.m===0?'c':T.m>=T.c?'m':''}
+function openEnd(){
+ const ks=sidesOn();let w=autoWin()||(ks.includes(WK[S.side])?WK[S.side]:'');
+ openSh(`<div class="row"><h3>بازی تمام شود؟</h3><button class="x" id="ex" aria-label="بستن">${XI}</button></div>
+  <p style="margin:4px 0 12px;color:var(--mu)">ساید برنده را انتخاب کن</p>
+  <div class="ews" style="--n:${ks.length}">${ks.map(k=>`<button class="ew ${k}" type="button" data-ew="${k}">${SN[k]}</button>`).join('')}</div>
+  <div style="display:flex;gap:10px;margin-top:16px"><button class="chip pri" id="eyes" type="button" style="flex:2">تأیید و اتمام</button><button class="chip" id="eno" type="button" style="flex:1">لغو</button></div>`,sh=>{
+  const mark=()=>{sh.querySelectorAll('[data-ew]').forEach(b=>{const on=b.dataset.ew===w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});sh.querySelector('#eyes').style.opacity=w?'':'.45'};
+  sh.querySelectorAll('[data-ew]').forEach(b=>b.onclick=()=>{w=b.dataset.ew;mark()});
+  sh.querySelector('#ex').onclick=sh.querySelector('#eno').onclick=closeSh;
+  sh.querySelector('#eyes').onclick=()=>{if(!w){toast('اول ساید برنده را انتخاب کن');return}closeSh();endGame(w)};
+  mark()})
+}
+function endGame(w){
+ S.endPrev={w,side:S.side,finish:S.info.finish,at:hm()};
+ S.side=SN[w];S.info.finish=S.endPrev.at;S.over=1;save();renderAll();sync();draw();
+ toast('بازی تمام شد · برنده: '+SN[w]+' · ساعت پایان: '+pd(S.info.finish))
+}
+/* لغو اتمام: ساعت پایان و ساید برنده‌ی ثبت‌شده برمی‌گردد (ویرایش دستی دست نمی‌خورد) */
+function endUndo(){
+ const p=S.endPrev||{w:WK[S.side]||'',side:'',finish:'',at:S.info.finish};
+ if(p.w&&S.side===SN[p.w])S.side=p.side;
+ if(S.info.finish===p.at)S.info.finish=p.finish;
+ delete S.endPrev;S.over=0;save();renderAll();sync();draw()
+}
+function openEndUndo(){
+ openSh(`<div class="row"><h3>اتمام بازی لغو شود؟</h3><button class="x" id="ex" aria-label="بستن">${XI}</button></div>
+  <p style="margin:4px 0 16px;line-height:1.9;color:var(--mu)">ساعت پایان و ساید برنده‌ای که هنگام اتمام ثبت شد، برداشته می‌شود.</p>
+  <div style="display:flex;gap:10px"><button class="chip pri" id="eyes" type="button" style="flex:2">بله، لغو شود</button><button class="chip" id="eno" type="button" style="flex:1">خیر</button></div>`,sh=>{
+  sh.querySelector('#ex').onclick=sh.querySelector('#eno').onclick=closeSh;
+  sh.querySelector('#eyes').onclick=()=>{closeSh();endUndo();toast('اتمام بازی لغو شد')}})
+}
 function renderDock(){const T={c:0,m:0,i:0,'':0};let al=0;S.players.forEach(p=>{if(!stats(p.id).out){al++;T[SD[p.side]?p.side:'']++}});
  const gone=S.players.length-al;
- $('#tally').innerHTML=`<div class="ty"><div class="al"><b>${fa(al)}</b><small>زنده از ${fa(S.players.length)}</small></div><div class="sd3">${sidesOn().map(k=>`<div class="sc ${k}"><b>${fa(T[k])}</b><small>${SN[k]}</small></div>`).join('')}${T['']?`<div class="sc u"><b>${fa(T[''])}</b><small>بدون ساید</small></div>`:''}</div></div><div class="bar">${[['c','kc'],['m','km'],['i','ki'],['','k']].map(([k,c])=>T[k]?`<i class="${c}" style="flex:${T[k]}"></i>`:'').join('')}</div>${gone?`<p class="out">${fa(gone)} نفر از بازی خارج شده‌اند</p>`:''}`}
+ $('#tally').innerHTML=`<div class="mtr"><div class="mtv"><b>${fa(al)}</b><small>زنده از ${fa(S.players.length)}</small></div><div class="mtc">${sidesOn().map(k=>`<span class="mtk ${k}">${fa(T[k])}<small>${SN[k]}</small></span>`).join('')}${T['']?`<span class="mtk u">${fa(T[''])}<small>بدون ساید</small></span>`:''}</div></div><div class="bar">${[['c','kc'],['m','km'],['i','ki'],['','k']].map(([k,c])=>T[k]?`<i class="${c}" style="flex:${T[k]}"></i>`:'').join('')}</div>`;endBtn()}
 function renderPaint(){$('#pt').innerHTML='';const f=$('#fab');if(f)f.hidden=true;const wi=document.querySelector('[data-w="i"]');if(wi)wi.style.display=(hasI()||S.side==='مستقل')?'':'none'}
 /* تعیین ساید مرحله‌به‌مرحله */
 let sfi=0;
@@ -489,7 +553,7 @@ function openPhasePick(id){const e=S.log.find(x=>x.id===id);if(!e)return;BK=null
   sh.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{const old=e.ph,nw=phLab(+b.dataset.pi);if(nw===old){closeSh();return}
    e.ph=nw;save();renderAll();closeSh();toast('فاز به «'+nw+'» تغییر کرد',()=>{e.ph=old;save();renderAll()})})})}
 function renderLog(){const b=$('#ll');if(!S.log.length){b.innerHTML='<div class="empty">هنوز موردی ثبت نشده.<br>در تب پلیرها روی یک پلیر بزن و نوع مورد را انتخاب کن.</div>';return}
- let last=null,h='<div class="tl">';S.log.map((e,i)=>({e,i,k:phIdx(e.ph)})).sort((a,b)=>b.k-a.k||b.i-a.i).forEach(({e})=>{const a=AM[e.act]||{n:e.act,s:0};if(e.ph!==last){h+=`<div class="ph-h">${esc(e.ph)}</div>`;last=e.ph}
+ let last=null,h='<div class="tl">';S.log.map((e,i)=>({e,i,k:phIdx(e.ph)})).sort((a,b)=>a.k-b.k||a.i-b.i).forEach(({e})=>{const a=AM[e.act]||{n:e.act,s:0};if(e.ph!==last){h+=`<div class="ph-h">${esc(e.ph)}</div>`;last=e.ph}
   h+=`<div class="lr"><time>${e.time}</time><div class="w"><b>${esc(mk(e.pid)+nameOf(e.pid))}</b> <span class="t s${a.s}">${a.n}</span>${e.note?`<span class="note">${esc(e.note)}</span>`:''}</div><button class="x" data-ph="${e.id}" aria-label="تغییر فاز">${PHI}</button><button class="x" data-del="${e.id}" aria-label="حذف">${XI}</button></div>`});
  b.innerHTML=h+'</div>';b.querySelectorAll('[data-ph]').forEach(x=>x.onclick=()=>openPhasePick(+x.dataset.ph));b.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{const e=removeEntry(+x.dataset.del);if(e)toast('حذف شد',()=>{S.log.push(e);S.log.sort((a,b)=>a.id-b.id);save();renderAll()})})}
 
@@ -501,50 +565,58 @@ function openSh(html,fn){const s=$('#sheet');if($('#scrim').hidden)pushH();s.inn
  $('#scrim').hidden=false;s.scrollTop=0;fn&&fn(s)}
 function closeSh(){const was=!$('#scrim').hidden;$('#scrim').hidden=true;cur=null;BK=null;if(was&&hs){hs=false;ign++;try{history.back()}catch(e){ign--}}}
 /* دکمه‌ی Back: هیچ‌وقت از برنامه خارج نمی‌شود؛ یک صفحه به عقب (شیت ← شیت قبلی ← تب قبلی) و در ریشه همان‌جا می‌ماند */
+/* یک مرحله عقب داخل ویزارد و جریان تعیین ساید */
+function wzBack(){const p=$('#wz #wpv');if(p){p.click();return true}$('#wz').hidden=true;return false}
+function sfBack(){const p=$('#sheet #sfprev');if(p&&!p.disabled&&sfi>0){p.click();return true}return false}
 window.addEventListener('popstate',()=>{
  if(ign>0){ign--;return}
- if(!$('#wz').hidden){$('#wz').hidden=true;try{history.pushState({mdApp:1},'')}catch(e){}return}
- if(!$('#scrim').hidden){hs=false;const f=BK;if(f){f();pushH()}else{$('#scrim').hidden=true;cur=null}return}
+ if(!$('#wz').hidden){wzBack();try{history.pushState({mdApp:1},'')}catch(e){}return}
+ if(!$('#scrim').hidden){hs=false;if(sfBack()){pushH();return}const f=BK;if(f){f();pushH()}else{$('#scrim').hidden=true;cur=null}return}
  if(tabStack.length){goTab(tabStack.pop());return}
  try{history.pushState({mdApp:1},'')}catch(e){}
 });
 /* اندروید (Capacitor): دکمه‌ی Back را خودمان مدیریت می‌کنیم تا هرگز برنامه بسته نشود */
-function backOne(){if(!$('#wz').hidden){$('#wz').hidden=true;return}if(!$('#scrim').hidden){const f=BK;if(f)f();else closeSh();return}if(tabStack.length)goTab(tabStack.pop())}
+function backOne(){
+ if(!$('#wz').hidden){wzBack();return}
+ if(!$('#scrim').hidden){if(sfBack())return;const f=BK;if(f)f();else closeSh();return}
+ if(document.documentElement.classList.contains('lobby-on'))return;
+ if(tabStack.length)goTab(tabStack.pop());else if(S.tab!=='players')goTab('players')
+}
 if(CAPAPP){try{CAPAPP.addListener('backButton',()=>{backOne()})}catch(e){}}
 $('#scrim').onclick=closeSh;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
-const RSN={a:REASONS,b:['تکرار تخلف بعد از اخطار','توهین','اکت ممتد','اطلاق نقش','چسباندن نقش'],c:['توهین شدید','سلب نقش','درخواست اخراج از بازی','تخلف سنگین','عدم رعایت قوانین']};
-const RG={rec:'a',note:'a',warn:'a',susp:'b',sil:'b',kill:'c',kick:'c'};
+const RSN={a:REASONS,b:['تکرار تخلف بعد از اخطار','توهین','اکت ممتد','اطلاق نقش','چسباندن نقش'],c:['توهین','فحاشی','دیتای نامتعارف'],d:[],f:[]};
+const RG={rec:'a',note:'a',warn:'a',susp:'b',sil:'b',dq:'c',night:'d',dayk:'f'};
 /* گام اول: انتخاب نوع مورد */
 function openSheet(pid){BK=null;const p=S.players.find(x=>x.id===pid);cur=pid;const idx=S.players.indexOf(p)+1,{c,out}=stats(pid);
- const kd={susp:' soft',sil:' soft',kill:' hard',kick:' hard'};
+ const kd={susp:' soft',sil:' soft',dq:' hard wide'};
  const btn=a=>{const n=c[a.k]||0,add=`<button class="act s${a.s}${kd[a.k]||''}" data-do="${a.k}"><b>${a.n}</b>${a.sub?`<small>${a.sub}</small>`:''}</button>`;if(!n)return add;
-  const hard=a.k==='kill'||a.k==='kick',del=`<button class="act del" data-del="${a.k}"><b>حذف ${a.n}</b><small>${n>1?fa(n)+' بار ثبت شده':'ثبت شده'}</small></button>`;
+  const hard=a.k==='dq',del=`<button class="act del${a.k==='dq'?' wide':''}" data-del="${a.k}"><b>حذف ${a.n}</b><small>${n>1?fa(n)+' بار ثبت شده':'ثبت شده'}</small></button>`;
   return hard?del:`<div class="sp">${del}<button class="act plus" data-do="${a.k}" aria-label="ثبت دوباره ${a.n}">＋</button></div>`},by=s=>ACTS.filter(a=>a.s===s).map(btn).join('');
  const hist=tags(c,out);
  openSh(`<div class="row"><div><small class="mu" style="color:var(--mu)">صندلی ${fa(idx)} · ${esc(pl(S.phase))}</small><h3>${esc(p.name)}</h3></div><button class="x" id="cs" aria-label="بستن">${XI}</button></div>
  ${hist||out||c.dc?`<div class="tg" style="margin-top:6px">${out?`<span class="t s2">${esc(outL(out))}</span>`:''}${hist}${dcb(c,1)}</div>`:''}
- <div class="sub">وضعیت در بازی</div><div class="ag">${out?`<button class="act" data-do="back"><b>برگشت به بازی</b><small>${esc(outL(out))}</small></button><button class="act del" data-del="${out.act}"><b>حذف ثبت اشتباه</b><small>${esc(AM[out.act].n)} پاک شود</small></button>`:`<button class="act s2" data-do="night"><b>کشته در شب</b></button><button class="act s2" data-do="vote"><b>اجماع روز</b></button>`}</div>
+ <div class="sub">وضعیت در بازی</div><div class="ag"${out?'':' style="--n:3"'}>${out?`<button class="act" data-do="back"><b>برگشت به بازی</b><small>${esc(outL(out))}</small></button><button class="act del" data-del="${out.act}"><b>حذف ثبت اشتباه</b><small>${esc(AM[out.act].n)} پاک شود</small></button>`:`<button class="act s2" data-do="vote"><b>اجماع روز</b></button><button class="act s2" data-do="dayk"><b>کشته روز</b><small>(برای مثال: خروجی با گان جنگی)</small></button><button class="act s2" data-do="night"><b>کشته شب</b><small>(برای مثال: شات توسط تیم مافیا)</small></button>`}</div>
  <div class="sub">مرحله اول</div><div class="ag" style="--n:3">${by(1)}</div>
  <div class="sub">مرحله دوم · به تصمیم گرداننده</div><div class="ag">${by(2)}</div>
  ${!out&&!c.warn?'<div class="rwarn">این بازیکن هنوز اخطار نگرفته. اگر تخلف سنگین است می‌توانی مستقیم مرحله دوم را بزنی.</div>':''}
- <div class="sub">وضعیت اتصال</div><div class="ag" style="--n:1">${by(0)}</div>
+ ${out?'':`<div class="sub">وضعیت اتصال</div><div class="ag" style="--n:1">${by(0)}</div>`}
  <div class="sub">ساید پلیر</div><div class="rs">${Object.keys(SD).filter(k=>k!=='i'||hasI()||p.side==='i').map(k=>`<button class="chip${p.side===k?' on':''}${k==='i'&&indOwner(p)?' dis':''}" data-ps="${k}">${SD[k]} ${SN[k]}</button>`).join('')}</div>`,s=>{
   s.querySelector('#cs').onclick=closeSh;
   s.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{if(b.dataset.ps==='i'&&indOwner(p)){toast('مستقل فقط یک نفر است؛ «'+indOwner(p).name+'» مستقل است');return}p.side=p.side===b.dataset.ps?'':b.dataset.ps;save();renderAll();openSheet(pid)});
   s.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const act=b.dataset.do;if(RG[act])openReason(pid,act);else doRecord(pid,act,'')});
-  s.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const act=b.dataset.del;if(act==='kill'||act==='kick')openConfirmDel(pid,act);else delAct(pid,act)})})}
+  s.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const act=b.dataset.del;if(HARD.includes(act))openConfirmDel(pid,act);else delAct(pid,act)})})}
 /* حذف آخرین ثبتِ یک نوع برای یک بازیکن (با امکان برگردان) */
 function delAct(pid,act){const p=S.players.find(x=>x.id===pid);let i=-1;S.log.forEach((e,k)=>{if(e.pid===pid&&e.act===act)i=k});if(i<0){closeSh();return}
  const[e]=S.log.splice(i,1);save();renderAll();closeSh();
  toast(p.name+' · '+AM[act].n+' حذف شد',()=>{S.log.splice(Math.min(i,S.log.length),0,e);save();renderAll()})}
-/* حذف کشتن/کیک: تأیید می‌خواهد، چون بازیکن دوباره زنده می‌شود */
+/* حذف اخراج: تأیید می‌خواهد، چون بازیکن دوباره زنده می‌شود */
 function openConfirmDel(pid,act){const p=S.players.find(x=>x.id===pid),a=AM[act];BK=()=>openSheet(pid);
  openSh(`<div class="row"><div><h3>حذف ${a.n}</h3><small style="color:var(--mu)">${esc(p.name)}</small></div><button class="x" id="cs" aria-label="بستن">${XI}</button></div>
  <div class="rcf">«${a.n}» از لاگ پاک می‌شود و ${esc(p.name)} دوباره زنده می‌شود. مطمئنی؟ (بعد از حذف، با «برگردان» می‌شود لغوش کرد.)</div>
  <button class="rgo hard" id="ok">تأیید و حذف ${a.n}</button><button class="rgo" id="no" style="margin-top:8px;background:none;color:var(--tx);border:1.5px solid var(--ln);box-shadow:none">انصراف</button>`,s=>{
   s.querySelector('#cs').onclick=closeSh;s.querySelector('#no').onclick=()=>openSheet(pid);s.querySelector('#ok').onclick=()=>delAct(pid,act)})}
 /* گام دوم: انتخاب یا نوشتن دلیل */
-function openReason(pid,act){const p=S.players.find(x=>x.id===pid),a=AM[act],hard=act==='kill'||act==='kick',list=RSN[RG[act]]||[];let sel='';BK=()=>openSheet(pid);
+function openReason(pid,act){const p=S.players.find(x=>x.id===pid),a=AM[act],hard=act==='dq',list=RSN[RG[act]]||[];let sel='';BK=()=>openSheet(pid);
  openSh(`<div class="row"><div style="display:flex;gap:8px;align-items:center"><div><h3>${a.n}</h3><small style="color:var(--mu)">${esc(p.name)}</small></div></div><button class="x" id="cs" aria-label="بستن">${XI}</button></div>
  ${list.length?`<div class="sub">دلیل را انتخاب کن</div><div class="rs">${list.map(r=>`<button class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
  <div class="sub">${list.length?'یا دلیل شخصی بنویس':'دلیل (اختیاری)'}</div>
@@ -555,7 +627,9 @@ function openReason(pid,act){const p=S.players.find(x=>x.id===pid),a=AM[act],har
   s.querySelector('#cs').onclick=closeSh;
   s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.r?'':b.dataset.r;n.value=sel;s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x.dataset.r===sel))});
   n.oninput=()=>{sel='';s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x.dataset.r===n.value.trim()))};
-  s.querySelector('#ok').onclick=()=>doRecord(pid,act,n.value.trim())})}
+  const ok=s.querySelector('#ok'),need=()=>{ok.disabled=hard&&!n.value.trim()};need();
+  n.addEventListener('input',need);s.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',need));
+  ok.onclick=()=>{const v=n.value.trim();if(hard&&!v)return;doRecord(pid,act,v)}})}
 function doRecord(pid,act,note){const p=S.players.find(x=>x.id===pid),e=record(pid,act,note);closeSh();toast(p.name+' · '+AM[act].n+' ثبت شد',()=>removeEntry(e.id))}
 const MINS=5,MAXS=16,NL=/[\r\n\u2028\u2029]/;
 function parseNames(t){let ls=String(t||'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').split(/[\r\n\u2028\u2029\u0085]+/).map(x=>x.trim()).filter(Boolean);
@@ -589,9 +663,7 @@ function openSetup(){let n=S.players.length;const names=Array.from({length:MAXS}
 function openSettings(){const d=document.documentElement.dataset;
  openSh(`<div class="row"><h3>تنظیمات</h3><button class="x" id="stg" aria-label="بستن">${XI}</button></div><div class="sub">ظاهر برنامه</div><div class="rs"><button class="chip${d.theme==='dark'?' on':''}" data-th="dark">تاریک</button><button class="chip${d.theme==='light'?' on':''}" data-th="light">روشن</button></div>
  <div class="sub">رنگ اصلی</div><div class="sw">${accList(d.theme).map(([k,n,c])=>`<button class="${d.accent===k?'on':''}" data-ac="${k}" aria-label="${n}" style="--c1:${c}"></button>`).join('')}</div>
- <div class="sub">حالت نئون</div><div class="rs"><button class="chip${d.neon==='1'?' on':''}" id="neon">${d.neon==='1'?'روشن':'خاموش'}</button></div>
- <div class="sub">درباره</div><div class="mn"><button class="mi" id="stab" type="button"><span class="mic">${MI.ab}</span><span><b>سازندگان مدار</b><small>سازندگان - پشتیبانی</small></span></button></div>`,s=>{
-  s.querySelector('#stab').onclick=()=>{BK=openSettings;openAbout()};
+ <div class="sub">حالت نئون</div><div class="rs"><button class="chip${d.neon==='1'?' on':''}" id="neon">${d.neon==='1'?'روشن':'خاموش'}</button></div>`,s=>{
   s.querySelector('#stg').onclick=closeSh;
   s.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{d.theme=b.dataset.th;store('md2-theme',d.theme);d.accent=accFor(d.theme);openSettings();draw()});
   s.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{d.accent=b.dataset.ac;store(accKey(d.theme),d.accent);openSettings()});
@@ -615,16 +687,17 @@ function openHelp(){
  ${G('حین بازی',
   D('مدیریت بازی','بالای صفحه فاز فعلی است. زیرش شمارنده نشان می‌دهد چند نفر زنده‌اند و از هر ساید (شهروند، مافیا و مستقل) چند نفر مانده؛ بازیکنی که ساید ندارد جدا شمرده می‌شود. نوار رنگی زیر شمارنده نسبت سایدها را نشان می‌دهد. کارت‌ها به ترتیب صندلی چیده شده‌اند و ساید هر بازیکن با رنگ کارت مشخص است: '+dot('c')+' شهروند، '+dot('m')+' مافیا، '+dot('i')+' مستقل. سه نقطه‌ی بالای کارت شدت سابقه‌ی بازیکن است: یکی برای توصیه یا تذکر، دو تا برای اخطار و سه تا برای اخطار دوم، تعلیق یا سکوت.')+
   D('فازها','بازی از «روز معارفه» شروع می‌شود. «فاز بعد» به ترتیب این مسیر را می‌رود: روز معارفه، شب معارفه، روز ۱، شب ۱، روز ۲ و همین‌طور ادامه. «قبلی» یک قدم برمی‌گردد. هر مورد با فازی که در آن ثبت شده در لاگ می‌ماند. بعد از هر تغییر فاز پیامی با دکمه‌ی «برگردان» می‌آید که اگر اشتباه زدی همان لحظه برش می‌گرداند. رنگ و آسمان بالای صفحه هم با روز و شب عوض می‌شود.')+
-  D('ثبت مورد','کارت بازیکن را لمس کن تا پنجره‌ی او باز شود. بخش‌ها از بالا به پایین: <ol><li><b>وضعیت در بازی:</b> «کشته در شب» یا «اجماع روز»؛ بدون دلیل ثبت می‌شود و بازیکن خارج می‌شود.</li><li><b>مرحله اول:</b> توصیه، تذکر، اخطار.</li><li><b>مرحله دوم:</b> تعلیق حق رأی، سکوت انضباطی (در همان روز)، کشتن (اخراج سریع، بدون ثبت در پروفایل) و کیک (اخراج لحظه‌ای، با ثبت در پروفایل).</li><li><b>وضعیت اتصال:</b> دیس‌کانکت.</li><li><b>ساید پلیر:</b> ساید بازیکن را همین‌جا عوض کن.</li></ol>اگر بازیکنی هنوز اخطار نگرفته و تخلفش سنگین است، پنجره یادآوری می‌کند ولی می‌توانی مستقیم مرحله دوم را بزنی. بعد از دو اخطار روی کارت برچسب «مرحله دوم؟» می‌آید. تا وقتی بازی را شروع نکرده‌ای کارت‌ها باز نمی‌شوند.')+
-  D('دلیل و تأیید','بعد از انتخاب توصیه، تذکر، اخطار، تعلیق، سکوت، کشتن یا کیک، پنجره‌ی دلیل باز می‌شود. هر مورد چند دلیل آماده دارد (مثلاً توهین، اکت ممتد، اطلاق نقش). یکی را بزن یا دلیل خودت را بنویس. با زدن دلیل آماده، متن کادر جایش را می‌گیرد و اگر خودت چیزی بنویسی انتخاب آماده برداشته می‌شود. نوشتن دلیل اجباری نیست. «کشتن» و «کیک» بازیکن را بلافاصله از بازی خارج می‌کنند و دکمه‌شان «تأیید و ثبت» است. بعد از هر ثبت، پیام پایین صفحه با «برگردان» همان مورد را حذف می‌کند و فلش → بالای پنجره‌ی دلیل به انتخاب نوع مورد برمی‌گردد.')+
+  D('ثبت مورد','کارت بازیکن را لمس کن تا پنجره‌ی او باز شود. بخش‌ها از بالا به پایین: <ol><li><b>وضعیت در بازی:</b> «اجماع روز»، «کشته روز» یا «کشته شب»؛ بازیکن خارج می‌شود. «اجماع روز» بلافاصله ثبت می‌شود و در دو مورد دیگر می‌توانی دلیل بنویسی (اختیاری).</li><li><b>مرحله اول:</b> توصیه، تذکر، اخطار.</li><li><b>مرحله دوم:</b> تعلیق حق رأی، سکوت انضباطی (در همان روز)، اخراج انضباطی (خروج از بازی).</li><li><b>وضعیت اتصال:</b> دیس‌کانکت.</li><li><b>ساید پلیر:</b> ساید بازیکن را همین‌جا عوض کن.</li></ol>اگر بازیکنی هنوز اخطار نگرفته و تخلفش سنگین است، پنجره یادآوری می‌کند ولی می‌توانی مستقیم مرحله دوم را بزنی. بعد از دو اخطار روی کارت برچسب «مرحله دوم؟» می‌آید. تا وقتی بازی را شروع نکرده‌ای کارت‌ها باز نمی‌شوند.')+
+  D('دلیل و تأیید','بعد از انتخاب توصیه، تذکر، اخطار، تعلیق، سکوت یا اخراج انضباطی، پنجره‌ی دلیل با چند دلیل آماده باز می‌شود. یکی را بزن یا دلیل خودت را بنویس. با زدن دلیل آماده، متن کادر جایش را می‌گیرد و اگر خودت چیزی بنویسی انتخاب آماده برداشته می‌شود. دلیل فقط برای «اخراج انضباطی» اجباری است (مثلاً توهین، فحاشی، دیتای نامتعارف) و تا دلیلی نباشد دکمه‌ی «تأیید و ثبت» فعال نمی‌شود. «کشته روز» و «کشته شب» دلیل آماده ندارند و «اجماع روز» دلیل نمی‌خواهد. بعد از هر ثبت، پیام پایین صفحه با «برگردان» همان مورد را حذف می‌کند و فلش → بالای پنجره‌ی دلیل به انتخاب نوع مورد برمی‌گردد.')+
   D('ساید و مستقل','ساید هر بازیکن سه حالت دارد: '+dot('c')+' شهروند، '+dot('m')+' مافیا، '+dot('i')+' مستقل. در ویزارد شروع تعیین می‌شود و بعدش می‌توانی از پایین پنجره‌ی هر بازیکن آن را عوض کنی. زدن دوباره‌ی همان ساید آن را خالی می‌کند. «مستقل» فقط یک نفر می‌تواند باشد؛ اگر کسی دیگر مستقل باشد پیام می‌آید.')+
-  D('دیس‌کانکت','دیس‌کانکت از پنجره‌ی بازیکن، بخش «وضعیت اتصال» ثبت می‌شود. بازیکن را از بازی خارج نمی‌کند و فقط یک نماد روی کارتش می‌نشیند؛ اگر چند بار بزنی عدد آن بالا می‌رود. در لاگ هم به ترتیب فاز می‌ماند.')+
+  D('دیس‌کانکت','دیس‌کانکت از پنجره‌ی بازیکن، بخش «وضعیت اتصال» ثبت می‌شود. بازیکن از بازی خارج می‌شود، از شمارنده‌ی زنده‌ها کم می‌شود و در لاگ «این بازیکن دیس‌کانکت شد» ثبت می‌شود. اگر دوباره وصل شد، کارتش را باز کن و «برگشت به بازی» را بزن.')+
   D('خروج و برگشت بازیکن','بازیکن خارج‌شده کم‌رنگ می‌شود و دلیل خروجش (مثلاً «کشته در شب ۲») روی کارت می‌ماند. شمارنده هم او را از زنده‌ها کم می‌کند. با باز کردن کارت و زدن «برگشت به بازی» دوباره وارد بازی می‌شود و در لاگ هم ثبت می‌شود.'))}
  ${G('بعد از بازی',
-  D('لاگ','همه‌ی موارد به ترتیب فاز نشان داده می‌شوند و جدیدترین بالاست. هر ردیف ساعت ثبت، اسم و ساید بازیکن، نوع مورد و دلیل را دارد. عدد کنار اسم تب تعداد کل موارد است. با ✕ کنار هر ردیف آن را حذف می‌کنی و چند ثانیه می‌توانی «برگردان» را بزنی.')+
-  D('گزارش و عکس','در تب «گزارش» سناریو و گردانندگان از ویزارد پر شده‌اند و می‌توانی ویرایششان کنی؛ تاریخ هم خودکار است. برای ساعت شروع و پایان دکمه‌ی «اکنون» ساعت را می‌گذارد و اگر هر دو پر باشند مدت بازی هم محاسبه می‌شود. بعد ساید برنده را انتخاب کن («مستقل» فقط وقتی هست که سناریو مستقل داشته باشد). «موارد پایانی» (دیس‌کانکتی‌ها، تخلف رفتاری، باگ و تجربه‌نگاری) متن آزاد است و فقط در همین فرم می‌ماند، داخل عکس نمی‌آید. «ذخیره / ارسال عکس» یک عکس خلاصه می‌سازد: اطلاعات بازی، ساید برنده، تعداد هر ساید و چیدمان بازیکن‌ها با تاج برای برنده‌ها. اگر اشتراک‌گذاری در دستگاه باشد باز می‌شود، وگرنه عکس دانلود می‌شود. همین کار را می‌شود از منو ← «ذخیره عکس گزارش» هم کرد.'))}
+  D('پایان بازی','از شروع بازی، دکمه‌ی «اتمام بازی» پایین تب پلیرها است. با زدن آن، ساید برنده را انتخاب کن (در سناریوی مستقل‌دار سه گزینه و در بقیه دو گزینه) و «تأیید و اتمام» را بزن؛ ساید برنده و ساعت پایان خودکار در گزارش ثبت می‌شوند. «لغو» چیزی را تغییر نمی‌دهد. اگر اشتباه تمام کردی، «لغو اتمام بازی» را بزن.')+
+  D('لاگ','همه‌ی موارد به ترتیب فاز نشان داده می‌شوند: از روز معارفه در بالا شروع می‌شود و هر چه بازی جلو می‌رود پایین‌تر می‌آید (داخل هر فاز هم قدیمی‌ترین ثبت بالاتر است). هر ردیف ساعت ثبت، اسم و ساید بازیکن، نوع مورد و دلیل را دارد. عدد کنار اسم تب تعداد کل موارد است. با ✕ کنار هر ردیف آن را حذف می‌کنی و چند ثانیه می‌توانی «برگردان» را بزنی. بالای لاگ دکمه‌ی «ارسال عکس لاگ» هست که همه‌ی لاگ را در یک عکس می‌سازد و پنجره‌ی اشتراک‌گذاری را باز می‌کند، با همان ترتیب بالا به پایین (روز معارفه، شب معارفه، روز ۱ و ...).')+
+  D('گزارش و عکس','در تب «گزارش» سناریو و گردانندگان از ویزارد پر شده‌اند و می‌توانی ویرایششان کنی؛ تاریخ هم خودکار است. برای ساعت شروع و پایان دکمه‌ی «اکنون» ساعت را می‌گذارد و اگر هر دو پر باشند مدت بازی هم محاسبه می‌شود. بعد ساید برنده را انتخاب کن («مستقل» فقط وقتی هست که سناریو مستقل داشته باشد). «موارد پایانی» (دیس‌کانکتی‌ها، تخلف رفتاری، باگ و تجربه‌نگاری) متن آزاد است و فقط در همین فرم می‌ماند، داخل عکس نمی‌آید. «ارسال عکس گزارش» (بالای تب، وقتی فیلدهای لازم کامل باشند) یک عکس خلاصه می‌سازد: اطلاعات بازی، ساید برنده، تعداد هر ساید و چیدمان بازیکن‌ها با تاج برای برنده‌ها. اگر اشتراک‌گذاری در دستگاه باشد باز می‌شود، وگرنه عکس دانلود می‌شود. همین کار را می‌شود از منو ← «ذخیره عکس گزارش» هم کرد.'))}
  ${G('منو و تنظیمات',
-  D('منو','دکمه‌ی ☰ بالای صفحه‌ی مدیریت: <ol><li><b>ذخیره عکس گزارش:</b> ساخت و اشتراک عکس گزارش.</li><li><b>تنظیمات:</b> تم، رنگ اصلی و نئون.</li><li><b>راهنما</b></li><li><b>بازی جدید</b></li></ol>فلش → بالای هر پنجره‌ای که از منو باز شده به منو برمی‌گرداند.')+
+  D('منو','دکمه‌ی ☰ بالای صفحه‌ی مدیریت: <ol><li><b>تنظیمات:</b> تم، رنگ اصلی و نئون.</li><li><b>راهنما</b></li><li><b>بازی جدید</b></li></ol>فلش → بالای هر پنجره‌ای که از منو باز شده به منو برمی‌گرداند.')+
   D('تنظیمات و ظاهر','از «تنظیمات» (یا «تم و رنگ» در لابی) تم تاریک یا روشن، رنگ اصلی و حالت نئون را عوض کن. رنگ اصلی برای تم تاریک و روشن جدا ذخیره می‌شود. رنگ‌ها در لابی، مدیریت و عکس گزارش اثر می‌گذارند.')+
   D('بازی جدید','دکمه‌ی «بازی جدید» ته منو است و برای جلوگیری از پاک شدن اتفاقی دو بار زدن می‌خواهد: بار اول می‌پرسد «مطمئنی؟» و بعد از ۴ ثانیه لغو می‌شود. با بار دوم لاگ، بازیکن‌ها، سایدها و اطلاعات گزارش پاک می‌شود و برنامه به لابی برمی‌گردد. تم و رنگ می‌مانند. این کار برگشت ندارد، پس اگر عکس گزارش لازم داری اول بگیرش.')+
   D('ذخیره، دکمه‌ی برگشت و آفلاین','همه‌چیز خودکار روی همین گوشی ذخیره می‌شود و با بستن برنامه از بین نمی‌رود، اما بین گوشی‌ها منتقل نمی‌شود. دکمه‌ی برگشت گوشی هیچ‌وقت از برنامه خارج نمی‌کند: اول پنجره‌ها را می‌بندد، بعد به تب قبلی می‌رود. برنامه و فونت‌ها بعد از اولین ورود با اینترنت کش می‌شوند و بعدش آفلاین هم کار می‌کند.'))}
@@ -645,6 +718,8 @@ $('#menu').onclick=openMenu;try{if(localStorage.getItem('md2-menu-seen'))$('#men
 const FL=[['g1','گرداننده اول'],['g2','گرداننده دوم'],['scenario','سناریو',1],['start','ساعت شروع',2],['finish','ساعت پایان',2],['date','تاریخ',1]],EF=[['dc','دیس‌کانکتی (موارد لاگ خودکار اضافه می‌شود)'],['beh','تخلف رفتاری'],['bug','مورد باگ'],['exp','تجربه‌نگاری جدید']];
 $('#fl').innerHTML=FL.map(([k,n,t])=>`<div class="fld${t===1?' full':''}"><label for="${k}">${n}</label>${t===2?`<div class="rw"><input class="in" id="${k}" inputmode="numeric" maxlength="5" placeholder="22:10" dir="ltr" style="text-align:right"><button class="chip" data-st="${k}">اکنون</button></div>`:`<input class="in" id="${k}" autocomplete="off">`}</div>`).join('');
 $('#ef').innerHTML=EF.map(([k,n])=>`<div class="fld full"><label for="e_${k}">${n}</label><textarea id="e_${k}"></textarea></div>`).join('');
+document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('miss'));
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-st],[data-w]');if(!t)return;const el=t.dataset.st?$('#'+t.dataset.st):$('#win');el.classList.remove('miss')});
 $('#win').innerHTML=Object.keys(SN).map(k=>`<button class="chip" data-w="${k}">${SN[k]}</button>`).join('');
 let dT;const later=()=>{clearTimeout(dT);dT=setTimeout(()=>{save();draw()},400)};
 const normT=v=>{const d=String(v).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g,'').slice(0,4);return d.length>2?d.slice(0,2)+':'+d.slice(2):d};
@@ -736,20 +811,42 @@ function draw(){if(S.tab!=='report')return;
  S.players.forEach((p,i)=>{const left=i<L,row=left?i:2*L-1-i,a=left?M:M+cw+G,b=yG+row*(PH+PG),sk=SN[p.side]?p.side:'',col=sk?SC[sk]:'#8a8576',win=!!wk&&sk===wk;
   card(a,b,cw,PH,30,sk?col+'88':'#3a3528',2.5);
   if(win){x.save();x.shadowColor=a0+'b0';x.shadowBlur=22;x.lineWidth=3;x.strokeStyle=gold(a+cw,a);rr(x,a+1.5,b+1.5,cw-3,PH-3,30);x.stroke();x.restore()}
-  x.fillStyle=col;rr(x,a+cw-10,b+30,5,PH-60,3);x.fill();
-  const isDef=p.name===seat(i),cx=a+cw-34-44,cy=b+PH/2;
+  x.fillStyle=col;rr(x,left?a+5:a+cw-10,b+30,5,PH-60,3);x.fill();
+  const d=left?-1:1,isDef=p.name===seat(i),cx=left?a+34+44:a+cw-34-44,cy=b+PH/2;
   g=x.createRadialGradient(cx-12,cy-16,4,cx,cy,44);g.addColorStop(0,col+'4d');g.addColorStop(1,col+'14');x.fillStyle=g;x.beginPath();x.arc(cx,cy,44,0,7);x.fill();
   x.lineWidth=4;x.strokeStyle=col;x.beginPath();x.arc(cx,cy,44,0,7);x.stroke();
   x.textAlign='center';x.fillStyle=col;x.font='800 40px '+F;x.fillText(isDef?fa(i+1):([...p.name.trim()][0]||fa(i+1)),cx,cy+14);
-  if(!isDef){x.fillStyle='#131318';x.beginPath();x.arc(cx+34,cy-34,19,0,7);x.fill();x.lineWidth=3;x.strokeStyle=a0;x.stroke();x.fillStyle=g2;x.font='700 20px '+F;x.fillText(fa(i+1),cx+34,cy-27)}
-  x.textAlign='right';const nx=cx-44-22,nw=nx-a-26;
+  if(!isDef){x.fillStyle='#131318';x.beginPath();x.arc(cx+34*d,cy-34,19,0,7);x.fill();x.lineWidth=3;x.strokeStyle=a0;x.stroke();x.fillStyle=g2;x.font='700 20px '+F;x.fillText(fa(i+1),cx+34*d,cy-27)}
+  x.textAlign=left?'left':'right';const nx=cx-66*d,nw=left?a+cw-26-nx:nx-a-26;
   x.fillStyle='#f3efe6';fit(x,p.name,nw,40,'800');x.fillText(p.name,nx,sk?cy-2:cy+14);
   if(sk){x.fillStyle=col;x.font='600 26px '+F;x.fillText(SN[sk],nx,cy+36)}
-  if(win){const bx=cx-34,by=cy+34;x.fillStyle='#131318';x.beginPath();x.arc(bx,by,21,0,7);x.fill();x.lineWidth=3;x.strokeStyle=a0;x.stroke();crown(bx,by,1.05)}
+  if(win){const bx=cx-34*d,by=cy+34;x.fillStyle='#131318';x.beginPath();x.arc(bx,by,21,0,7);x.fill();x.lineWidth=3;x.strokeStyle=a0;x.stroke();crown(bx,by,1.05)}
  });
+ x.textAlign='center';
  orn(H-190);x.textAlign='center';x.fillStyle=gold(W/2-100,W/2+100);x.font='700 72px '+DP;x.fillText('مدار',W/2,H-112);
  x.fillStyle='#8f897a';x.font='500 24px '+F;x.fillText('دفترچه زنده گرداننده'+(I.date?'  ·  '+pd(I.date):''),W/2,H-76)}
+/* عکس گزارش فقط وقتی ساخته می‌شود که فیلدهای لازم پر باشند */
+function missingFields(){
+ const I=S.info,v=k=>String(I[k]||'').trim(),time=k=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(v(k)),m=[];
+ if(!v('g1'))m.push(['g1','گرداننده اول']);
+ if(!v('scenario'))m.push(['scenario','سناریو']);
+ if(!time('start'))m.push(['start','ساعت شروع']);
+ if(!time('finish'))m.push(['finish','ساعت پایان']);
+ if(!v('date'))m.push(['date','تاریخ']);
+ if(!WK[S.side])m.push(['win','ساید برنده']);
+ return m}
+const fieldEl=k=>k==='win'?$('#win'):$('#'+k);
+function showMissing(m){
+ openSh(`<div class="row"><h3>گزارش کامل نیست</h3><button class="x" id="ex" aria-label="بستن">${XI}</button></div>
+  <p style="margin:4px 0 8px;color:var(--mu)">برای ارسال عکس، این موارد را بنویس و تکمیل کن:</p>
+  <ul style="margin:0 0 16px;padding-inline-start:20px;line-height:2;font-weight:800">${m.map(([,n])=>`<li>${n}</li>`).join('')}</ul>
+  ${m.some(([k])=>k==='finish'||k==='win')&&!S.over?'<p style="margin:-6px 0 16px;color:var(--mu);font-size:13px;line-height:1.8">با دکمه‌ی «اتمام بازی» در تب پلیرها، ساعت پایان و ساید برنده خودکار پر می‌شوند.</p>':''}
+  <button class="chip pri" id="mgo" type="button" style="width:100%">تکمیل می‌کنم</button>`,sh=>{
+  sh.querySelector('#ex').onclick=closeSh;
+  sh.querySelector('#mgo').onclick=()=>{closeSh();setTimeout(()=>{m.forEach(([k])=>fieldEl(k).classList.add('miss'));const e=fieldEl(m[0][0]);e.scrollIntoView({block:'center',behavior:'smooth'});if(m[0][0]!=='win')e.focus({preventScroll:true})},80)}})
+}
 async function saveImage(){
+ const miss=missingFields();if(miss.length){showMissing(miss);return}
  try{await Promise.race([Promise.allSettled(['EstedadLocal','Estedad','NastaliqLocal','Noto Nastaliq Urdu'].flatMap(f=>['400','700','800'].map(w=>document.fonts.load(w+' 30px "'+f+'"')))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
  draw();
  const cv=$('#cv'),name='madar-report-'+Date.now()+'.png';
@@ -768,18 +865,116 @@ async function saveImage(){
  toast('عکس ذخیره شد')
 }
 $('#save').onclick=saveImage;
+
+/* ===== عکس لاگ بازی: همه‌ی اتفاقات در یک عکس، از بالا به پایین (روز معارفه ← شب معارفه ← ...) ===== */
+async function fontsReady(){try{await Promise.race([Promise.allSettled(['EstedadLocal','Estedad','NastaliqLocal','Noto Nastaliq Urdu'].flatMap(f=>['400','700','800'].map(w=>document.fonts.load(w+' 30px "'+f+'"')))),new Promise(r=>setTimeout(r,2500))])}catch(e){}}
+function drawLogImage(){
+ const I=S.info,IW=W-2*M,G=12,a0=getComputedStyle(document.documentElement).getPropertyValue('--a0').trim()||'#e0b050',g1=mixc(a0,.45,0),g2=mixc(a0,.6,255);
+ const NW=IW-98,LS=36;
+ /* گروه‌بندی بر اساس فاز، از قدیمی به جدید */
+ const groups=[];S.log.map((e,i)=>({e,i,k:phIdx(e.ph)})).sort((a,b)=>a.k-b.k||a.i-b.i).forEach(({e})=>{let g=groups[groups.length-1];if(!g||g.ph!==e.ph){g={ph:e.ph,rows:[]};groups.push(g)}g.rows.push({e})});
+ /* اندازه‌گیری */
+ const mc=document.createElement('canvas').getContext('2d');mc.direction='rtl';mc.font='500 26px '+F;
+ let y=360;
+ groups.forEach(g=>{g.y=y;y+=90;g.rows.forEach(r=>{r.lines=r.e.note?String(r.e.note).split(/\n/).flatMap(t=>wrap(mc,t,NW)):[];r.h=r.lines.length?86+r.lines.length*LS:88;r.y=y;y+=r.h+G});y+=14});
+ const H=y+230;
+ if(H>15000){toast('لاگ بیش از حد طولانی است');return null}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const x=cv.getContext('2d');x.direction='rtl';x.textAlign='right';x.lineCap='round';x.lineJoin='round';
+ const gold=(a,b)=>{const q=x.createLinearGradient(a,0,b,0);q.addColorStop(0,g1);q.addColorStop(.5,g2);q.addColorStop(1,a0);return q};
+ const dia=(cx,cy,r,f)=>{x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fillStyle=f;x.fill()};
+ const orn=yy=>{x.lineWidth=2;x.strokeStyle=a0+'88';x.beginPath();x.moveTo(M+60,yy);x.lineTo(W/2-26,yy);x.moveTo(W/2+26,yy);x.lineTo(W-M-60,yy);x.stroke();dia(W/2,yy,10,g2)};
+ const card=(a,b,w,h,r,bc,lw)=>{const q=x.createLinearGradient(0,b,0,b+h);q.addColorStop(0,'#1d1d25');q.addColorStop(1,'#131318');rr(x,a,b,w,h,r);x.fillStyle=q;x.fill();x.lineWidth=lw||2;x.strokeStyle=bc;x.stroke()};
+ /* پس‌زمینه (مثل عکس گزارش) */
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#17120a');g.addColorStop(.3,'#0c0c0f');g.addColorStop(1,'#09090c');x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(W/2,0,0,W/2,0,720);g.addColorStop(0,mixc(a0,.55,0).replace('rgb','rgba').replace(')',',.38)'));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,900);
+ g=x.createRadialGradient(W*.1,H*.62,0,W*.1,H*.62,W*.8);g.addColorStop(0,a0+'1c');g.addColorStop(1,a0+'00');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.lineWidth=1;for(const[cx,cy] of [[W/2,-120],[W/2,H+120]])for(let r=140;r<1500;r+=46){x.strokeStyle='rgba(255,255,255,'+Math.max(0,.035-r/60000).toFixed(3)+')';x.beginPath();x.arc(cx,cy,r,0,7);x.stroke()}
+ x.lineWidth=4;x.strokeStyle=gold(0,W);rr(x,30,30,W-60,H-60,44);x.stroke();
+ x.lineWidth=1.5;x.strokeStyle=a0+'77';rr(x,48,48,W-96,H-96,32);x.stroke();
+ /* سربرگ */
+ g=x.createLinearGradient(M,0,W-M,0);g.addColorStop(0,'#8a6024');g.addColorStop(1,'#2a1d0c');rr(x,M,80,IW,220,36);x.fillStyle=g;x.fill();x.lineWidth=2;x.strokeStyle=a0+'aa';x.stroke();
+ const ex=W-M-120,ey=190;
+ x.lineWidth=3;x.strokeStyle=gold(ex-80,ex+80);x.beginPath();x.arc(ex,ey,72,0,7);x.stroke();x.globalAlpha=.3;x.beginPath();x.arc(ex,ey,84,0,7);x.stroke();x.globalAlpha=1;
+ x.save();x.translate(ex,ey);x.rotate(-.5);x.lineWidth=3;x.strokeStyle=g2;x.beginPath();x.ellipse(0,0,56,20,0,0,7);x.stroke();x.fillStyle='#fff4d6';x.beginPath();x.arc(56,0,7,0,7);x.fill();x.restore();
+ x.fillStyle=gold(ex-30,ex+30);x.beginPath();x.arc(ex,ey,17,0,7);x.fill();
+ x.textAlign='right';x.fillStyle=gold(300,ex-100);x.font='700 92px '+DP;x.fillText('مدار',ex-110,176);
+ x.fillStyle='#d9d2c0';x.font='600 30px '+F;x.fillText('دفترچه زنده گرداننده',ex-110,238);
+ const pw=236;x.fillStyle=a0+'24';rr(x,M+36,160,pw,60,30);x.fill();x.lineWidth=2;x.strokeStyle=a0+'aa';rr(x,M+36,160,pw,60,30);x.stroke();
+ x.textAlign='center';x.fillStyle=g2;x.font='700 30px '+F;x.fillText('لاگ بازی',M+36+pw/2,201);x.textAlign='right';
+ orn(330);
+ /* فازها و ردیف‌ها */
+ groups.forEach(gp=>{
+  const tt=gp.ph;x.textAlign='right';x.font='700 50px '+DP;const tw=x.measureText(tt).width;
+  x.fillStyle=gold(W-M-tw,W-M);x.fillText(tt,W-M,gp.y+44);
+  dia(W-M-tw-26,gp.y+26,7,g2);x.fillStyle=a0+'66';x.fillRect(M,gp.y+25,Math.max(0,W-M-tw-48-M),2);
+  gp.rows.forEach(({e,lines,h,y:b})=>{
+   const a=AM[e.act]||{n:e.act,s:0},col=a.s===2?SC.m:a.s===1?a0:'#8a8576';
+   card(M,b,IW,h,26,col+'66',2);
+   x.fillStyle=col;rr(x,M+IW-9,b+22,5,h-44,3);x.fill();
+   const p=S.players.find(q=>q.id===e.pid),sk=p&&SN[p.side]?p.side:'';
+   dia(W-M-40,b+44,9,sk?SC[sk]:'#5a5548');
+   const nx=W-M-64;
+   x.font='700 26px '+F;const tgW=x.measureText(a.n).width+36;
+   const nm=nameOf(e.pid);x.fillStyle='#f3efe6';x.textAlign='right';fit(x,nm,IW-64-34-tgW-18-130,38,'800');
+   const nmW=x.measureText(nm).width;x.fillText(nm,nx,b+56);
+   const px=nx-nmW-18-tgW;
+   x.fillStyle=col+'26';rr(x,px,b+21,tgW,46,23);x.fill();x.lineWidth=1.5;x.strokeStyle=col+'aa';rr(x,px,b+21,tgW,46,23);x.stroke();
+   x.textAlign='center';x.fillStyle=col;x.font='700 26px '+F;x.fillText(a.n,px+tgW/2,b+53);
+   x.textAlign='left';x.fillStyle='#9a9486';x.font='600 28px '+F;x.fillText(e.time||'',M+34,b+53);
+   x.textAlign='right';x.fillStyle='#b9b2a0';x.font='500 26px '+F;
+   lines.forEach((t,k)=>x.fillText(t,nx,b+96+k*LS));
+  })
+ });
+ /* پایین عکس */
+ orn(H-190);x.textAlign='center';x.fillStyle=gold(W/2-100,W/2+100);x.font='700 72px '+DP;x.fillText('مدار',W/2,H-112);
+ x.fillStyle='#8f897a';x.font='500 24px '+F;x.fillText('دفترچه زنده گرداننده'+(I.date?'  ·  '+pd(I.date):''),W/2,H-76);
+ return cv
+}
+let lgBusy=false;
+async function makeLogImage(){
+ if(!S.log.length){toast('هنوز موردی ثبت نشده');return null}
+ await fontsReady();const cv=drawLogImage();if(!cv)return null;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+ if(!blob){toast('ساخت عکس ناموفق بود');return null}
+ return{cv,blob,name:'madar-log-'+Date.now()+'.png'}
+}
+/* ارسال: پنجره‌ی Share */
+function showLogPreview(r){
+ const u=r.cv.toDataURL('image/png');BK=null;
+ openSh(`<div class="row"><h3>عکس لاگ</h3><button class="x" id="lpx" aria-label="بستن">${XI}</button></div>
+ <p style="color:var(--mu);font-size:13.5px;margin:0 0 10px">اشتراک‌گذاری مستقیم در این محیط ممکن نیست. روی عکس نگه دار و «ذخیره» یا «اشتراک‌گذاری» را بزن.</p>
+ <div style="max-height:62vh;overflow:auto;border-radius:14px"><img src="${u}" alt="لاگ بازی" style="width:100%;display:block;border-radius:14px"></div>
+ <a class="chip pri" href="${u}" download="${r.name}" style="display:flex;align-items:center;justify-content:center;margin-top:12px;text-decoration:none">دانلود عکس</a>`,sh=>{sh.querySelector('#lpx').onclick=closeSh})
+}
+async function shareLog(){
+ if(!S.log.length){toast('لاگ خالی است؛ اول حداقل یک مورد در بازی ثبت کن');return}
+ if(lgBusy)return;lgBusy=true;
+ try{const r=await makeLogImage();if(!r)return;
+  const P=window.Capacitor&&window.Capacitor.Plugins;
+  if(P&&P.Filesystem&&P.Share){
+   try{const f=await P.Filesystem.writeFile({path:r.name,data:r.cv.toDataURL('image/png').split(',')[1],directory:'CACHE'});
+    await P.Share.share({title:'لاگ بازی',files:[f.uri]});return}
+   catch(e){if(/cancel/i.test(String(e&&e.message)))return;toast('ارسال عکس ناموفق بود');return}
+  }
+  try{const file=new File([r.blob],r.name,{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  showLogPreview(r)
+ }finally{lgBusy=false}
+}
+$('#lgh').onclick=shareLog;
 let armed=false,at;
 const IC=d=>`<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
 const MI={pl:IC('<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 4.5"/>'),ab:IC('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),sd:IC('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),set:IC('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),help:IC('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'),img:IC('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),ng:IC('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>')};
 function openMenu(){BK=null;armed=false;clearTimeout(at);store('md2-menu-seen','1');$('#menu').classList.add('seen');
  const it=(k,t,d,c)=>`<button class="mi${c?' '+c:''}" data-m="${k}"><span class="mic">${MI[k]}</span><span><b>${t}</b><small>${d}</small></span></button>`;
  openSh(`<div class="row"><h3>منو</h3><button class="x" id="mx" aria-label="بستن">${XI}</button></div>
- <div class="mn">${it('img','ذخیره عکس گزارش','ساخت و اشتراک عکس گزارش')}${it('set','تنظیمات','تم، رنگ اصلی و حالت نئون')}${it('help','راهنما','آموزش کار با برنامه')}${it('ab','سازندگان مدار','سازندگان - پشتیبانی')}${it('ng','بازی جدید','همه‌چیز پاک می‌شود و بازی تازه شروع می‌شود','dn')}</div>`,sh=>{
+ <div class="mn">${it('set','تنظیمات','تم، رنگ اصلی و حالت نئون')}${it('help','راهنما','آموزش کار با برنامه')}${it('ab','سازندگان مدار','سازندگان - پشتیبانی')}${it('ng','بازی جدید','همه‌چیز پاک می‌شود و بازی تازه شروع می‌شود','dn')}</div>`,sh=>{
   sh.querySelector('#mx').onclick=closeSh;
     sh.querySelector('[data-m=set]').onclick=()=>{BK=openMenu;openSettings()};
   sh.querySelector('[data-m=help]').onclick=()=>{BK=openMenu;openHelp()};
   sh.querySelector('[data-m=ab]').onclick=()=>{BK=openMenu;openAbout()};
-  sh.querySelector('[data-m=img]').onclick=()=>{closeSh();if(S.tab!=='report')setTab('report');saveImage()};
   const ng=sh.querySelector('[data-m=ng]'),b=ng.querySelector('b'),sm=ng.querySelector('small'),t0=b.textContent,s0=sm.textContent;
   ng.onclick=()=>{if(!armed){armed=true;ng.classList.add('armed');b.textContent='مطمئنی؟ دوباره بزن';sm.textContent='این کار برگشت ندارد';at=setTimeout(()=>{armed=false;if(ng.isConnected){ng.classList.remove('armed');b.textContent=t0;sm.textContent=s0}},4000);return}
    clearTimeout(at);armed=false;closeSh();S=def();paint=false;save();sync();renderAll();setTab('players');toast('بازی جدید آماده شد')}})}
