@@ -102,6 +102,9 @@ main.wrap{position:relative;z-index:2;padding:10px 16px calc(100px + env(safe-ar
 @media(max-width:380px){.pl{gap:7px;padding-left:8px;padding-right:8px}.pl .band{width:38px;height:38px;font-size:18px}}
 .tg{display:flex;flex-wrap:wrap;gap:4px}
 .t[hidden]{display:none!important}
+/* رفتار اپ واقعی: با نگه داشتن انگشت، متن انتخاب نمی‌شود؛ فقط داخل کادرهای نوشتن */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .t{font-size:11.5px;font-weight:700;padding:0 8px;border-radius:9px;background:var(--s2);color:var(--mu)}
 .t.s1{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}.t.s2{background:color-mix(in srgb,var(--m) 18%,transparent);color:var(--m)}
 .heat{position:absolute;left:12px;top:11px;display:flex;gap:3px}.heat i{width:6px;height:6px;border-radius:50%;background:var(--ln)}
@@ -583,6 +586,7 @@ function backOne(){
  if(tabStack.length)goTab(tabStack.pop());else if(S.tab!=='players')goTab('players')
 }
 if(CAPAPP){try{CAPAPP.addListener('backButton',()=>{backOne()})}catch(e){}}
+document.addEventListener('contextmenu',e=>{if(!(e.target.closest&&e.target.closest('input,textarea,img')))e.preventDefault()});
 $('#scrim').onclick=closeSh;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
 const RSN={a:REASONS,b:['تکرار تخلف بعد از اخطار','توهین','اکت ممتد','اطلاق نقش','چسباندن نقش'],c:['توهین','فحاشی','دیتای نامتعارف'],d:[],f:[]};
 const RG={rec:'a',note:'a',warn:'a',susp:'b',sil:'b',dq:'c',night:'d',dayk:'f'};
