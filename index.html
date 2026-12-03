@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مدار">
 <title>مدار</title>
-<script>try{var d=document.documentElement,L=localStorage,t=L.getItem('md2-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.accent=L.getItem(d.dataset.theme==='light'?'md2-acc-l':'md2-acc')||'gold';d.dataset.neon=L.getItem('md2-neon')||'0'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var d=document.documentElement,L=localStorage,k=L.getItem('md2-skin');if(['ivory','pearl','rose','onyx','emerald','sapphire'].indexOf(k)<0){var o=L.getItem('md2-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');k=o==='light'?'ivory':'onyx'}d.dataset.skin=k;d.dataset.theme=['ivory','pearl','rose'].indexOf(k)<0?'dark':'light';d.dataset.neon=L.getItem('md2-neon')||'0';d.dataset.bg=L.getItem('md2-bg')||'orbit';d.dataset.card=L.getItem('md2-card')||'classic'}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.skin='onyx'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;600;800&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
 <!-- فونت‌های آفلاین: در بیلد APK خودکار داخل پوشه‌ی fonts قرار می‌گیرند. اگر نبودند، بی‌صدا رد می‌شود -->
@@ -25,7 +25,6 @@
 :root[data-theme="dark"]{--bg:#09090c;--s1:#131318;--s2:#1d1d25;--ln:#2e2a22;--tx:#f3efe6;--mu:#9a9486;--ac:var(--a0);--on:#1a1206;--c:#62d6a0;--m:#ff7184;--i:#e5a45e;--phb:#1d150a;--phx:#f6e3b8;--sc:#030305d0;--hl:#ffffff14;--sh:#000b;color-scheme:dark}
 :root[data-phase="night"]{--phb:#222b63;--phx:#e9edff}
 :root[data-theme="dark"][data-phase="night"]{--phb:#0a0d26}
-:root[data-accent="blue"]{--a0:#7aaeff}:root[data-accent="violet"]{--a0:#b39dff}:root[data-accent="teal"]{--a0:#4fd0d1}:root[data-accent="copper"]{--a0:#e8793f}:root[data-accent="emerald"]{--a0:#2fb67f}:root[data-accent="wine"]{--a0:#e0526e}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(110% 50% at 50% 0,color-mix(in srgb,var(--ac) 13%,transparent),transparent 65%),var(--bg);color:var(--tx);font:16px/1.55 var(--f);transition:background .5s;-webkit-tap-highlight-color:transparent}
@@ -378,6 +377,83 @@ html:not([data-theme="dark"])::before{opacity:.8}html:not([data-theme="dark"])::
 .sup button{flex:none;width:56px;border-radius:18px;border:1.5px solid var(--ln);background:color-mix(in srgb,var(--s1) 80%,transparent);color:var(--ac);display:grid;place-items:center}
 .crf{text-align:center;color:var(--mu);font-size:12.5px;margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.abt animateMotion{display:none}}
+/* ===== پس‌زمینه‌های انتخابی ===== */
+:root[data-bg]:not([data-bg="orbit"])::after{display:none}
+:root[data-bg]:not([data-bg="orbit"])::before{opacity:1}
+:root[data-bg]:not([data-bg="orbit"]) body{background:var(--bg)}
+:root[data-bg="plain"]::before{display:none}
+:root[data-bg="glow"]::before{background:radial-gradient(80% 45% at 100% 0,color-mix(in srgb,var(--ac) 26%,transparent),transparent 75%),radial-gradient(90% 50% at 0 100%,color-mix(in srgb,var(--i) 18%,transparent),transparent 75%)}
+:root[data-bg="lines"]::before{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ac) 11%,transparent) 0 1px,transparent 1px 16px)}
+:root[data-bg="grid"]::before{background:linear-gradient(color-mix(in srgb,var(--ac) 11%,transparent) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,color-mix(in srgb,var(--ac) 11%,transparent) 1px,transparent 1px) 0 0/34px 34px}
+:root[data-bg="rings"]::before{background:repeating-radial-gradient(circle at 50% -8%,transparent 0 43px,color-mix(in srgb,var(--ac) 15%,transparent) 43px 44px)}
+:root[data-bg="dusk"]::before{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 22%,transparent),transparent 45%,color-mix(in srgb,var(--m) 14%,transparent))}
+
+/* ===== طرح‌های کارت بازیکن ===== */
+/* نواری: لبه‌ی رنگی و شماره‌ی چهارگوش */
+:root[data-card="stripe"] .pl{border-radius:10px;border-right:6px solid var(--bc,var(--ac))}
+:root[data-card="stripe"] .pl[data-col="l"]{border-right-width:1px;border-left:6px solid var(--bc,var(--ac))}
+:root[data-card="stripe"] .band{width:34px;height:52px;border:0;border-radius:8px;box-shadow:none;background:color-mix(in srgb,var(--bc,var(--ac)) 16%,transparent)}
+/* مینیمال: بدون قاب، فقط خط زیر */
+:root[data-card="minimal"] .pl{border:0;border-bottom:2px solid color-mix(in srgb,var(--bc,var(--ln)) 75%,transparent);border-radius:4px;box-shadow:none;background:color-mix(in srgb,var(--s1) 45%,transparent)}
+:root[data-card="minimal"] .band{width:30px;border:0;border-radius:0;box-shadow:none;background:none;font-size:26px}
+/* رنگی: کل کارت به رنگ ساید و شماره‌ی توپر */
+:root[data-card="solid"] .pl{border-radius:16px;border:1px solid color-mix(in srgb,var(--bc,var(--ac)) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--bc,var(--ac)) 30%,var(--s1)),color-mix(in srgb,var(--bc,var(--ac)) 10%,var(--s1)))}
+:root[data-card="solid"] .band{border:0;border-radius:14px;box-shadow:none;background:var(--bc,var(--ac));color:var(--bg)}
+:root[data-neon="1"][data-card] .pl[data-s]:not([data-s=""]){box-shadow:0 0 18px -5px var(--bc)}
+.rs.wr{flex-wrap:wrap}
+/* ===== تم‌ها ===== */
+:root[data-theme="light"][data-skin="ivory"]{--bg:#f6f1e7;--s1:#fffcf5;--s2:#ede4d1;--ln:#d9caa8;--tx:#241d10;--mu:#6f6450;--a0:#c49a45;--on:#ffffff;--phb:#f7ead0;--phx:#332507;--day-a:#f7ead0;--day-b:#dfc27f;--day-fg:#332507;--day-glow:#fff3cc}
+:root[data-theme="light"][data-skin="pearl"]{--bg:#eef0f4;--s1:#ffffff;--s2:#e2e6ee;--ln:#c6cedc;--tx:#141a26;--mu:#586175;--a0:#4a6396;--on:#ffffff;--phb:#e4e9f4;--phx:#16223d;--day-a:#e4e9f4;--day-b:#aebbd8;--day-fg:#16223d;--day-glow:#ffffff}
+:root[data-theme="light"][data-skin="rose"]{--bg:#f8eeec;--s1:#fffaf9;--s2:#f0dfdc;--ln:#dfc0bb;--tx:#2a1719;--mu:#7a5a5d;--a0:#c0707a;--on:#ffffff;--phb:#f8ddd8;--phx:#3d1519;--day-a:#f8ddd8;--day-b:#dca29f;--day-fg:#3d1519;--day-glow:#fff0ea}
+:root[data-theme="dark"][data-skin="onyx"]{--bg:#0a0a0b;--s1:#141416;--s2:#1e1e21;--ln:#34302a;--tx:#f4f1ea;--mu:#9d978c;--a0:#d8bd85;--on:#1b1408;--phb:#17150f;--phx:#f8ecd0;--day-a:#17150f;--day-b:#4a3d24;--day-fg:#f8ecd0;--day-glow:#f0d697}
+:root[data-theme="dark"][data-skin="onyx"][data-phase="night"]{--phb:#0a0a0b}
+:root[data-theme="dark"][data-skin="emerald"]{--bg:#06140f;--s1:#0d2019;--s2:#142d23;--ln:#27483a;--tx:#edf5ef;--mu:#8fab9d;--a0:#d4b66a;--on:#1a1405;--phb:#0b2b20;--phx:#f1f8ee;--day-a:#0b2b20;--day-b:#17604a;--day-fg:#f1f8ee;--day-glow:#e8d089}
+:root[data-theme="dark"][data-skin="emerald"][data-phase="night"]{--phb:#06140f}
+:root[data-theme="dark"][data-skin="sapphire"]{--bg:#080e1d;--s1:#101830;--s2:#192443;--ln:#2b3a62;--tx:#eef2fc;--mu:#93a0c0;--a0:#a9c1ee;--on:#0a1226;--phb:#101d42;--phx:#eef3ff;--day-a:#101d42;--day-b:#2d4784;--day-fg:#eef3ff;--day-glow:#c3d5ff}
+:root[data-theme="dark"][data-skin="sapphire"][data-phase="night"]{--phb:#080e1d}
+html[data-skin] body{background:radial-gradient(110% 50% at 50% 0,color-mix(in srgb,var(--ac) 13%,transparent),transparent 65%),var(--bg)}
+:root[data-bg]:not([data-bg="orbit"]) body{background:var(--bg)}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.thm button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;border:2px solid var(--b);background:var(--b);color:var(--t);font:800 13px var(--f);cursor:pointer}.thm i{width:30px;height:30px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 22%,transparent)}.thm button{box-shadow:0 0 0 1px var(--ln)}.thm button.on{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
+/* ===== تنظیمات فشرده با نمونه ===== */
+.sheet:has(.setc){max-height:100dvh;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.sheet:has(.setc) .grab{margin-bottom:4px}
+.setc .row{gap:8px;align-items:center}.setc h3{margin:0 auto 0 0;margin-inline:0 auto;font-size:20px;line-height:1.8}
+.setc #neon{min-height:32px;padding:2px 12px;font-size:12px}
+.setc .sub{margin:13px 0 8px;font-size:13px}
+.setc .thm{gap:9px}.setc .thm button{flex-direction:row;justify-content:center;gap:7px;height:46px;padding:0 4px;border-radius:14px;font-size:13px}.setc .thm i{width:19px;height:19px;flex:none}
+.pvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.pvg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border:1px solid var(--ln);border-radius:12px;background:none;color:var(--tx);font:600 12px/1.6 var(--f);cursor:pointer;white-space:nowrap}
+.pvg button.on{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac);color:var(--ac)}
+.pvg i{display:block;position:relative;width:100%;height:42px;border-radius:8px;overflow:hidden;font-style:normal}
+.bgp{background:var(--bg)}
+.bgp-orbit::before,.bgp-orbit::after{content:"";position:absolute;width:62px;height:22px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:50%;left:calc(50% - 22px);top:5px;transform:rotate(-18deg)}.bgp-orbit::after{transform:rotate(28deg)}
+.bgp-glow{background:radial-gradient(80% 90% at 100% 0,color-mix(in srgb,var(--ac) 45%,transparent),transparent 75%),radial-gradient(80% 90% at 0 100%,color-mix(in srgb,var(--i) 40%,transparent),transparent 75%),var(--bg)}
+.bgp-lines{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ac) 45%,transparent) 0 1px,transparent 1px 7px),var(--bg)}
+.bgp-grid{background:linear-gradient(color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1px) 0 0/11px 11px,linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1px) 0 0/11px 11px,var(--bg)}
+.bgp-rings{background:repeating-radial-gradient(circle at 50% -10%,transparent 0 9px,color-mix(in srgb,var(--ac) 45%,transparent) 9px 10px),var(--bg)}
+.bgp-dusk{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 45%,transparent),transparent 50%,color-mix(in srgb,var(--m) 40%,transparent)),var(--bg)}
+.cdp{--k:var(--ac);background:var(--s1);border:1px solid color-mix(in srgb,var(--k) 45%,var(--ln))}
+.cdp em{position:absolute;right:5px;top:50%;translate:0 -50%;width:22px;height:22px;display:grid;place-items:center;font:800 12px/1 var(--f);color:var(--k)}
+.cdp u{position:absolute;left:7px;right:33px;top:calc(50% - 2px);height:4px;border-radius:2px;background:var(--mu);opacity:.6}
+.cdp-classic{border-radius:13px!important}.cdp-classic em{border:1.5px solid var(--k);border-radius:50%}
+.cdp-stripe{border-radius:6px!important;border-right:4px solid var(--k)}.cdp-stripe em{height:26px;width:18px;border-radius:4px;background:color-mix(in srgb,var(--k) 18%,transparent)}
+.cdp-minimal{border-width:0 0 2px;border-radius:2px!important}.cdp-minimal em{font-size:17px}
+.cdp-solid{background:color-mix(in srgb,var(--k) 28%,var(--s1))}.cdp-solid em{background:var(--k);color:var(--bg);border-radius:7px}
+/* ===== پنجره‌ی بازیکن: همان طرح اصلی، کمی تازه‌تر ===== */
+.ag .act{--tn:var(--ac);border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--tn) 13%,transparent),transparent 75%);box-shadow:inset 0 1px 0 var(--hl),0 8px 14px -12px var(--sh)}
+.ag .act.s2{--tn:#e08a3c}
+.ag .act[data-do="vote"],.ag .act[data-do="dayk"],.ag .act[data-do="night"],.ag .act[data-do="dq"],.ag .act.del{--tn:var(--m)}
+.ag .act:active{transform:scale(.97)}
+.endb{position:static;transform:none;margin:14px auto calc(22px + env(safe-area-inset-bottom,0px));animation:none}
+.endb:active{transform:scale(.97)}
+html.has-end main{padding-bottom:0}
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 22%,transparent);margin-inline-end:8px}
+.pl[data-h="0"] .heat{display:none}
+.heat i{width:11px;height:3px;border-radius:2px}
+.g-sun .rays{transform-origin:32px 32px;animation:gspin 60s linear infinite}
+.g-moon .tw{animation:gtw 3.5s ease-in-out infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}@keyframes gtw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.g-sun .rays,.g-moon .tw{animation:none}}
 </style>
 </head>
 <body>
@@ -387,7 +463,7 @@ html:not([data-theme="dark"])::before{opacity:.8}html:not([data-theme="dark"])::
  <div class="lb-mid"><h1 class="lb-nm">مدار</h1><p class="lb-tx">دفترچه زنده گرداننده</p>
   <button class="lb-go" id="lbgo" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span>شروع بازی</span></button>
   <p class="lb-sub" id="lbsub"></p></div>
- <div class="lb-bt"><button class="chip" id="lbcont" type="button" hidden>ادامه‌ی بازی قبلی</button><button class="chip" id="lbhelp" type="button">راهنما</button><button class="chip" id="lbtheme" type="button">تم و رنگ</button></div>
+ <div class="lb-bt"><button class="chip" id="lbcont" type="button" hidden>ادامه‌ی بازی قبلی</button><button class="chip" id="lbhelp" type="button">راهنما</button><button class="chip" id="lbtheme" type="button">تم و ظاهر</button></div>
 </div>
 <header class="top"><div class="wrap">
  <div class="r1"><span class="logo">مدار</span>
@@ -395,8 +471,8 @@ html:not([data-theme="dark"])::before{opacity:.8}html:not([data-theme="dark"])::
  <div class="hero" id="hero">
   <div class="sky sky-day"></div><div class="sky sky-night"></div>
   <div class="glyph" aria-hidden="true">
-   <svg class="g-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8.5" fill="currentColor" fill-opacity=".25"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M37.4 10.6l-3.5 3.5M14.1 33.9l-3.5 3.5"/></svg>
-   <svg class="g-moon" viewBox="0 0 48 48"><path d="M38 28.5A15.5 15.5 0 1 1 19.5 10 12 12 0 0 0 38 28.5z" fill="currentColor" fill-opacity=".22"/></svg>
+   <svg class="g-sun" viewBox="0 0 64 64"><g class="rays"><path d="M32 5V14" transform="rotate(0 32 32)"/><path d="M32 9V14" transform="rotate(30 32 32)"/><path d="M32 5V14" transform="rotate(60 32 32)"/><path d="M32 9V14" transform="rotate(90 32 32)"/><path d="M32 5V14" transform="rotate(120 32 32)"/><path d="M32 9V14" transform="rotate(150 32 32)"/><path d="M32 5V14" transform="rotate(180 32 32)"/><path d="M32 9V14" transform="rotate(210 32 32)"/><path d="M32 5V14" transform="rotate(240 32 32)"/><path d="M32 9V14" transform="rotate(270 32 32)"/><path d="M32 5V14" transform="rotate(300 32 32)"/><path d="M32 9V14" transform="rotate(330 32 32)"/></g><circle cx="32" cy="32" r="13" fill="currentColor" fill-opacity=".3"/><circle cx="32" cy="32" r="8" fill="currentColor" stroke="none"/></svg>
+   <svg class="g-moon" viewBox="0 0 64 64"><path d="M45 39A17 17 0 1 1 27 14a14 14 0 0 0 18 25z" fill="currentColor" fill-opacity=".85" stroke="none"/><path class="tw" d="M45 15l1.6 4.4L51 21l-4.4 1.6L45 27l-1.6-4.4L39 21l4.4-1.6z" fill="currentColor" stroke="none"/></svg>
   </div>
   <div class="hero-txt"><p class="label">فاز فعلی</p><p class="phase-big" id="phl"></p></div>
   <div class="phase-btns"><button class="hbtn hp" id="wgo" type="button">شروع بازی<svg class="ic" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button><button class="hbtn hp" id="nx" type="button">فاز بعد<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="hbtn hg" id="pv" type="button" aria-label="فاز قبلی">قبلی</button></div>
@@ -431,10 +507,6 @@ const OUTA=['dq','kill','kick','night','dayk','vote','dc','back'],SD={c:'🟢',m
 const REASONS=['توهین','اکت ممتد','اطلاق نقش','چسباندن نقش','سلب نقش','درخواست اخراج از بازی'];
 const TABS=[['players','پلیرها'],['log','لاگ'],['report','گزارش']];
 const TI={players:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.3 4 4.8"/>',log:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',report:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'};
-const ACC=[['gold','طلایی','#e0b050'],['blue','آبی','#6aa8f5'],['violet','بنفش','#a78bfa'],['teal','فیروزه‌ای','#3cc3c4']];
-const ACCL=[['gold','طلایی','#d9aa4a'],['copper','مسی','#e8793f'],['emerald','زمردی','#2fb67f'],['wine','عنابی','#e0526e']];
-const accList=t=>t==='light'?ACCL:ACC,accKey=t=>t==='light'?'md2-acc-l':'md2-acc';
-const accFor=t=>{try{const v=localStorage.getItem(accKey(t));if(accList(t).some(a=>a[0]===v))return v}catch(e){}return'gold'};
 const XI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const seat=i=>'بازیکن '+fa(i+1);
@@ -519,28 +591,6 @@ function renderDock(){const T={c:0,m:0,i:0,'':0};let al=0;S.players.forEach(p=>{
  const gone=S.players.length-al;
  $('#tally').innerHTML=`<div class="mtr"><div class="mtv"><b>${fa(al)}</b><small>زنده از ${fa(S.players.length)}</small></div><div class="mtc">${sidesOn().map(k=>`<span class="mtk ${k}">${fa(T[k])}<small>${SN[k]}</small></span>`).join('')}${T['']?`<span class="mtk u">${fa(T[''])}<small>بدون ساید</small></span>`:''}</div></div><div class="bar">${[['c','kc'],['m','km'],['i','ki'],['','k']].map(([k,c])=>T[k]?`<i class="${c}" style="flex:${T[k]}"></i>`:'').join('')}</div>`;endBtn()}
 function renderPaint(){$('#pt').innerHTML='';const f=$('#fab');if(f)f.hidden=true;const wi=document.querySelector('[data-w="i"]');if(wi)wi.style.display=(hasI()||S.side==='مستقل')?'':'none'}
-/* تعیین ساید مرحله‌به‌مرحله */
-let sfi=0;
-function openSideFlow(){const k=S.players.findIndex(p=>!SD[p.side]);sfi=k<0?0:k;sideStep()}
-function setInd(on){S.hasInd=on;if(!on){S.players.forEach(p=>{if(p.side==='i')p.side=''});if(S.side==='مستقل')S.side=''}save();renderAll();sideStep()}
-function sideStep(){const n=S.players.length,ks=sidesOn(),sw=`<div class="sfi"><span>این سناریو «مستقل» دارد</span><button class="sfw${hasI()?' on':''}" id="sfind" role="switch" aria-checked="${hasI()}"><i></i></button></div>`;
- if(sfi>=n){const U={c:0,m:0,i:0,'':0};S.players.forEach(p=>U[SD[p.side]?p.side:'']++);
-  openSh(`<div class="row"><div><small style="color:var(--mu)">تعیین ساید</small><h3>همه چیز آماده است</h3></div><button class="x" id="sfx" aria-label="بستن">${XI}</button></div>
-  <div class="sfp"><i style="width:100%"></i></div>${sw}
-  <div class="sfn">${ks.map(k=>`<div style="--k:var(--${k})"><b>${fa(U[k])}</b><small>${SD[k]} ${SN[k]}</small></div>`).join('')}</div>
-  ${U['']?`<p style="color:var(--mu);margin:10px 0 0">${fa(U[''])} نفر هنوز ساید ندارند</p>`:''}
-  <div class="sff"><button class="chip" id="sfagain">از اول</button><button class="chip pri" id="sfdone">تمام</button></div>`,sh=>{
-   $('#sfx').onclick=$('#sfdone').onclick=closeSh;$('#sfagain').onclick=()=>{sfi=0;sideStep()};$('#sfind').onclick=()=>setInd(!hasI())});return}
- const p=S.players[sfi];
- openSh(`<div class="row"><div><small style="color:var(--mu)">تعیین ساید · ${fa(sfi+1)} از ${fa(n)}</small><h3>${esc(p.name)}</h3></div><button class="x" id="sfx" aria-label="بستن">${XI}</button></div>
- <div class="sfp"><i style="width:${Math.round(sfi/n*100)}%"></i></div>${sw}
- <div class="sfb" style="--n:${ks.length}">${ks.map(k=>`${(()=>{const ow=k==='i'?indOwner(p):null;return `<button class="sfs${p.side===k?' on':''}${ow?' dis':''}" style="--k:var(--${k})" data-sf="${k}"${ow?' data-ow="'+esc(ow.name)+'"':''}><em>${SD[k]}</em><b>${SN[k]}</b>${ow?`<small>برای ${esc(ow.name)} ثبت شده</small>`:''}</button>`})()}`).join('')}</div>
- <div class="sff"><button class="chip" id="sfprev"${sfi?'':' disabled'}>قبلی</button><button class="chip" id="sfrest">بقیه شهروند</button><button class="chip" id="sfskip">بعدی</button></div>`,sh=>{
-  $('#sfx').onclick=closeSh;$('#sfind').onclick=()=>setInd(!hasI());
-  $('#sfprev').onclick=()=>{if(sfi>0){sfi--;sideStep()}};$('#sfskip').onclick=()=>{sfi++;sideStep()};
-  $('#sfrest').onclick=()=>{S.players.forEach(q=>{if(!SD[q.side])q.side='c'});save();renderAll();sfi=n;sideStep()};
-  sh.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{if(b.dataset.ow){toast('مستقل فقط یک نفر است؛ «'+b.dataset.ow+'» مستقل است');return}p.side=b.dataset.sf;save();renderAll();sfi++;sideStep()})})}
-
 /* log */
 /* ترتیب فازها: روز معارفه ← شب معارفه ← روز ۱ ← شب ۱ ← ... */
 const PHI='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" style="fill:currentColor;stroke:none"/></svg>';
@@ -568,20 +618,19 @@ function openSh(html,fn){const s=$('#sheet');if($('#scrim').hidden)pushH();s.inn
  $('#scrim').hidden=false;s.scrollTop=0;fn&&fn(s)}
 function closeSh(){const was=!$('#scrim').hidden;$('#scrim').hidden=true;cur=null;BK=null;if(was&&hs){hs=false;ign++;try{history.back()}catch(e){ign--}}}
 /* دکمه‌ی Back: هیچ‌وقت از برنامه خارج نمی‌شود؛ یک صفحه به عقب (شیت ← شیت قبلی ← تب قبلی) و در ریشه همان‌جا می‌ماند */
-/* یک مرحله عقب داخل ویزارد و جریان تعیین ساید */
+/* یک مرحله عقب داخل ویزارد */
 function wzBack(){const p=$('#wz #wpv');if(p){p.click();return true}$('#wz').hidden=true;return false}
-function sfBack(){const p=$('#sheet #sfprev');if(p&&!p.disabled&&sfi>0){p.click();return true}return false}
 window.addEventListener('popstate',()=>{
  if(ign>0){ign--;return}
  if(!$('#wz').hidden){wzBack();try{history.pushState({mdApp:1},'')}catch(e){}return}
- if(!$('#scrim').hidden){hs=false;if(sfBack()){pushH();return}const f=BK;if(f){f();pushH()}else{$('#scrim').hidden=true;cur=null}return}
+ if(!$('#scrim').hidden){hs=false;const f=BK;if(f){f();pushH()}else{$('#scrim').hidden=true;cur=null}return}
  if(tabStack.length){goTab(tabStack.pop());return}
  try{history.pushState({mdApp:1},'')}catch(e){}
 });
 /* اندروید (Capacitor): دکمه‌ی Back را خودمان مدیریت می‌کنیم تا هرگز برنامه بسته نشود */
 function backOne(){
  if(!$('#wz').hidden){wzBack();return}
- if(!$('#scrim').hidden){if(sfBack())return;const f=BK;if(f)f();else closeSh();return}
+ if(!$('#scrim').hidden){const f=BK;if(f)f();else closeSh();return}
  if(document.documentElement.classList.contains('lobby-on'))return;
  if(tabStack.length)goTab(tabStack.pop());else if(S.tab!=='players')goTab('players')
 }
@@ -604,7 +653,7 @@ function openSheet(pid){BK=null;const p=S.players.find(x=>x.id===pid);cur=pid;co
  <div class="sub">مرحله دوم · به تصمیم گرداننده</div><div class="ag">${by(2)}</div>
  ${!out&&!c.warn?'<div class="rwarn">این بازیکن هنوز اخطار نگرفته. اگر تخلف سنگین است می‌توانی مستقیم مرحله دوم را بزنی.</div>':''}
  ${out?'':`<div class="sub">وضعیت اتصال</div><div class="ag" style="--n:1">${by(0)}</div>`}
- <div class="sub">ساید پلیر</div><div class="rs">${Object.keys(SD).filter(k=>k!=='i'||hasI()||p.side==='i').map(k=>`<button class="chip${p.side===k?' on':''}${k==='i'&&indOwner(p)?' dis':''}" data-ps="${k}">${SD[k]} ${SN[k]}</button>`).join('')}</div>`,s=>{
+ <div class="sub">ساید پلیر</div><div class="rs">${Object.keys(SD).filter(k=>k!=='i'||hasI()||p.side==='i').map(k=>`<button class="chip${p.side===k?' on':''}${k==='i'&&indOwner(p)?' dis':''}" data-ps="${k}"><i class="sdot" style="--k:var(--${k})"></i>${SN[k]}</button>`).join('')}</div>`,s=>{
   s.querySelector('#cs').onclick=closeSh;
   s.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{if(b.dataset.ps==='i'&&indOwner(p)){toast('مستقل فقط یک نفر است؛ «'+indOwner(p).name+'» مستقل است');return}p.side=p.side===b.dataset.ps?'':b.dataset.ps;save();renderAll();openSheet(pid)});
   s.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const act=b.dataset.do;if(RG[act])openReason(pid,act);else doRecord(pid,act,'')});
@@ -640,8 +689,8 @@ function parseNames(t){let ls=String(t||'').replace(/[\u200e\u200f\u202a-\u202e\
  if(ls.length===1&&/[،,;؛|\t]/.test(ls[0]))ls=ls[0].split(/[،,;؛|\t]+/).map(x=>x.trim()).filter(Boolean);
  return ls.map(x=>x.replace(/^(?:[\(\[]?[0-9۰-۹٠-٩]{1,2}[\)\]\.\-–—:،]+|[•●▪◦*\-–—✔✅]️?)\s*/,'').trim()).filter(Boolean).map(x=>[...x].slice(0,30).join(''))}
 function openSetup(){let n=S.players.length;const names=Array.from({length:MAXS},(_,i)=>{const p=S.players[i];return p&&p.name!==seat(i)?p.name:''});
- openSh(`<div class="row"><div><h3>بازیکنان</h3><small style="color:var(--mu)">تعداد صندلی‌ها و نام هر بازیکن</small></div><button class="x" id="spx" aria-label="بستن">${XI}</button></div>
- <div class="spn"><button id="spp" aria-label="اضافه کردن">+</button><div><b id="spN"></b><small>نفر</small></div><button id="spm" aria-label="کم کردن">−</button></div>
+ openSh(`<div class="row"><div><h3>بازیکنان</h3><small style="color:var(--mu)">${S.started?'نام هر بازیکن':'تعداد صندلی‌ها و نام هر بازیکن'}</small></div><button class="x" id="spx" aria-label="بستن">${XI}</button></div>
+ <div class="spn"${S.started?' hidden':''}><button id="spp" aria-label="اضافه کردن">+</button><div><b id="spN"></b><small>نفر</small></div><button id="spm" aria-label="کم کردن">−</button></div>
  <div class="sub">نام‌ها · خالی یعنی «بازیکن N»</div><div class="spl" id="spl"></div>
  <div class="spf"><button class="go" id="sps">ذخیره</button></div>`,sh=>{
   const L=sh.querySelector('#spl');
@@ -650,7 +699,7 @@ function openSetup(){let n=S.players.length;const names=Array.from({length:MAXS}
    for(let i=L.children.length;i<n;i++){const r=document.createElement('label');r.className='spr';
     r.innerHTML=`<span>${fa(i+1)}</span><input type="text" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="${esc(seat(i))}" aria-label="نام صندلی ${fa(i+1)}">`;
     const inp=r.querySelector('input');
-    const fill=t=>{const ls=parseNames(t);if(ls.length<2)return false;ls.forEach((l,k)=>{if(i+k<MAXS)names[i+k]=l});n=Math.max(n,Math.min(MAXS,i+ls.length));paint();toast(fa(Math.min(ls.length,MAXS-i))+' اسم جایگذاری شد');return true};
+    const fill=t=>{const ls=parseNames(t);if(ls.length<2)return false;const lim=S.started?n:MAXS;ls.forEach((l,k)=>{if(i+k<lim)names[i+k]=l});n=Math.max(n,Math.min(lim,i+ls.length));paint();toast(fa(Math.min(ls.length,lim-i))+' اسم جایگذاری شد');return true};
     inp.addEventListener('input',e=>{const raw=e.data||'';if(NL.test(raw.trim())&&fill(raw))return;names[i]=inp.value});
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=L.children[i+1];nx?nx.querySelector('input').focus():inp.blur()}});
     inp.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text')||'';if(NL.test(t.trim())&&fill(t))e.preventDefault()});
@@ -664,19 +713,24 @@ function openSetup(){let n=S.players.length;const names=Array.from({length:MAXS}
    S.players.forEach((p,i)=>p.name=(names[i]||'').trim()||seat(i));save();closeSh();renderAll();toast(b4>S.log.length?'ذخیره شد؛ ثبت‌های صندلی‌های حذف‌شده پاک شد':'نام‌ها ذخیره شد')};
   paint()})}
 
-function openSettings(){const d=document.documentElement.dataset;
- openSh(`<div class="row"><h3>تنظیمات</h3><button class="x" id="stg" aria-label="بستن">${XI}</button></div><div class="sub">ظاهر برنامه</div><div class="rs"><button class="chip${d.theme==='dark'?' on':''}" data-th="dark">تاریک</button><button class="chip${d.theme==='light'?' on':''}" data-th="light">روشن</button></div>
- <div class="sub">رنگ اصلی</div><div class="sw">${accList(d.theme).map(([k,n,c])=>`<button class="${d.accent===k?'on':''}" data-ac="${k}" aria-label="${n}" style="--c1:${c}"></button>`).join('')}</div>
- <div class="sub">حالت نئون</div><div class="rs"><button class="chip${d.neon==='1'?' on':''}" id="neon">${d.neon==='1'?'روشن':'خاموش'}</button></div>`,s=>{
+const SKINS=[['ivory','عاج','light','#f6f1e7','#c49a45','#241d10'],['pearl','مروارید','light','#eef0f4','#4a6396','#141a26'],['rose','رزگلد','light','#f8eeec','#c0707a','#2a1719'],['onyx','اونیکس','dark','#0a0a0b','#d8bd85','#f4f1ea'],['emerald','زمرد','dark','#06140f','#d4b66a','#edf5ef'],['sapphire','یاقوت کبود','dark','#080e1d','#a9c1ee','#eef2fc']];
+const BGS=[['orbit','مدار'],['plain','ساده'],['glow','هاله'],['lines','خطوط مورب'],['grid','شبکه'],['rings','حلقه‌ها'],['dusk','غروب']];
+const CARDS=[['classic','کلاسیک'],['stripe','نواری'],['minimal','مینیمال'],['solid','رنگی']];
+function openSettings(){const d=document.documentElement.dataset,on=(a,b)=>a===b?' class="on"':'';
+ openSh(`<div class="setc"><div class="row"><h3>تنظیمات</h3><button class="chip${d.neon==='1'?' on':''}" id="neon">نئون: ${d.neon==='1'?'روشن':'خاموش'}</button><button class="x" id="stg" aria-label="بستن">${XI}</button></div>
+ <div class="sub">تم</div><div class="thm">${SKINS.map(([k,n,,bg,ac,tx])=>`<button${on(d.skin,k)} data-sk="${k}" style="--b:${bg};--a:${ac};--t:${tx}"><i></i>${n}</button>`).join('')}</div>
+ <div class="sub">پس‌زمینه</div><div class="pvg">${BGS.map(([k,n])=>`<button${on(d.bg,k)} data-bgk="${k}"><i class="bgp bgp-${k}"></i>${n}</button>`).join('')}</div>
+ <div class="sub">طرح کارت بازیکنان</div><div class="pvg">${CARDS.map(([k,n])=>`<button${on(d.card,k)} data-cd="${k}"><i class="cdp cdp-${k}"><em>۱</em><u></u></i>${n}</button>`).join('')}</div></div>`,s=>{
   s.querySelector('#stg').onclick=closeSh;
-  s.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{d.theme=b.dataset.th;store('md2-theme',d.theme);d.accent=accFor(d.theme);openSettings();draw()});
-  s.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{d.accent=b.dataset.ac;store(accKey(d.theme),d.accent);openSettings()});
+  s.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const y=$('#sheet').scrollTop,x=SKINS.find(v=>v[0]===b.dataset.sk);d.skin=x[0];d.theme=x[2];store('md2-skin',d.skin);openSettings();$('#sheet').scrollTop=y;draw()});
+  const pick=(sel,key,val)=>s.querySelectorAll(sel).forEach(b=>b.onclick=()=>{const y=$('#sheet').scrollTop;d[key]=b.getAttribute(val);store('md2-'+key,d[key]);openSettings();$('#sheet').scrollTop=y;fitTags()});
+  pick('[data-bgk]','bg','data-bgk');pick('[data-cd]','card','data-cd');
   s.querySelector('#neon').onclick=()=>{d.neon=d.neon==='1'?'0':'1';store('md2-neon',d.neon);openSettings()}})}
 
 /* ===== صفحه‌ی راهنما ===== */
 function openHelp(){
  const inL=document.documentElement.classList.contains('lobby-on');
- const GO={'مدیریت بازی':['players','#tally','شمارنده و کارت بازیکن‌ها همین‌جاست'],'فازها':['players','.phase-btns','«فاز بعد» بازی را بین روز و شب جلو می‌برد'],'ثبت مورد':['players','#pg .pl','روی کارت هر بازیکن بزن'],'ساید و مستقل':['players','#pg .pl','پایین پنجره‌ی هر بازیکن ساید را عوض کن'],'دیس‌کانکت':['players','#pg .pl','دیس‌کانکت در پنجره‌ی بازیکن است'],'لاگ':['log','#tabs [data-t=log]','همه‌ی موارد ثبت‌شده در تب لاگ می‌آید'],'گزارش و عکس':['report','#fl','اطلاعات گزارش را اینجا پر کن'],'منو':['','#menu','دکمه‌ی ☰ بالای صفحه']};
+ const GO={'مدیریت بازی':['players','#tally','شمارنده و کارت بازیکن‌ها همین‌جاست'],'فازها':['players','.phase-btns','«فاز بعد» بازی را بین روز و شب جلو می‌برد'],'ثبت مورد':['players','#pg .pl','روی کارت هر بازیکن بزن'],'ساید و مستقل':['players','#pg .pl','پایین پنجره‌ی هر بازیکن ساید را عوض کن'],'دیس‌کانکت':['players','#pg .pl','دیس‌کانکت در پنجره‌ی بازیکن است'],'لاگ':['log','#tabs [data-t=log]','همه‌ی موارد ثبت‌شده در تب لاگ می‌آید'],'گزارش و عکس':['report','#fl','اطلاعات گزارش را اینجا پر کن'],'منو':['','#menu','دکمه‌ی ☰ بالای صفحه'],'اسم بازیکنان':['','#menu','از منو «اسم بازیکنان» را بزن']};
  const dot=k=>`<i class="hd" style="--k:var(--${k})"></i>`;
  const D=(t,h)=>{const g=!inL&&GO[t];return `<details><summary>${t}</summary><div class="hb">${h}${g?`<button class="chip pri hgo" type="button" data-tab="${g[0]}" data-sel="${g[1]}" data-msg="${g[2]}">نشونم بده ←</button>`:''}</div></details>`};
  const G=(t,x)=>`<div class="hgp"><div class="hgt">${t}</div>${x}</div>`;
@@ -686,24 +740,25 @@ function openHelp(){
  <input class="in hq" id="hq" type="search" placeholder="جستجو در راهنما، مثلاً: اخطار، عکس، مستقل، دیس‌کانکت" autocomplete="off">
  <div class="hlp" id="hlp">
  ${G('شروع بازی',
-  D('صفحه‌ی اصلی (لابی)','برنامه همیشه با یک انیمیشن کوتاه باز می‌شود (با یک لمس رد می‌شود) و بعد لابی می‌آید. دکمه‌ی بزرگ سبز «شروع بازی» ویزارد را باز می‌کند. اگر بازی نیمه‌کاره‌ای ذخیره شده باشد، دکمه‌ی «ادامه‌ی بازی قبلی» و یک خط خلاصه‌ی فاز و تعداد بازیکن‌ها هم می‌بینی. در این حالت زدن «شروع بازی» بازی قبلی را پاک می‌کند، برای همین یک بار می‌پرسد و باید دوباره بزنی (۴ ثانیه فرصت داری). «راهنما» و «تم و رنگ» هم از همین‌جا باز می‌شوند.')+
+  D('صفحه‌ی اصلی (لابی)','برنامه همیشه با یک انیمیشن کوتاه باز می‌شود (با یک لمس رد می‌شود) و بعد لابی می‌آید. دکمه‌ی بزرگ سبز «شروع بازی» ویزارد را باز می‌کند. اگر بازی نیمه‌کاره‌ای ذخیره شده باشد، دکمه‌ی «ادامه‌ی بازی قبلی» و یک خط خلاصه‌ی فاز و تعداد بازیکن‌ها هم می‌بینی. در این حالت زدن «شروع بازی» بازی قبلی را پاک می‌کند، برای همین یک بار می‌پرسد و باید دوباره بزنی (۴ ثانیه فرصت داری). «راهنما» و «تم و ظاهر» هم از همین‌جا باز می‌شوند.')+
   D('ویزارد شروع بازی','هفت مرحله دارد: <ol><li>اسم سناریو (اجباری)</li><li>گردانندگان؛ حداقل یک نفر کافی است و گرداننده‌ی دوم اختیاری است</li><li>تعداد بازیکن‌ها، از ۵ تا ۱۶ نفر</li><li>انتخاب مافیاها با لمس کارت؛ حداقل یک نفر و نه همه</li><li>سناریو مستقل دارد یا نه (با انتخاب «بله» یا «خیر» خودکار می‌رود مرحله‌ی بعد)</li><li>اگر مستقل دارد، انتخاب او (فقط یک نفر)؛ وگرنه «بقیه شهروند»</li><li>خلاصه و دکمه‌ی «شروع بازی»</li></ol>ساعت شروع بازی خودکار ثبت می‌شود و سناریو و گردانندگان به فرم گزارش می‌روند. با «قبلی» به مرحله‌ی قبل برمی‌گردی. دکمه‌ی ✕ ویزارد را می‌بندد؛ تا «شروع بازی» را نزده‌ای بازی شروع نشده و می‌توانی دوباره از لابی شروع کنی.'))}
  ${G('حین بازی',
-  D('مدیریت بازی','بالای صفحه فاز فعلی است. زیرش شمارنده نشان می‌دهد چند نفر زنده‌اند و از هر ساید (شهروند، مافیا و مستقل) چند نفر مانده؛ بازیکنی که ساید ندارد جدا شمرده می‌شود. نوار رنگی زیر شمارنده نسبت سایدها را نشان می‌دهد. کارت‌ها به ترتیب صندلی چیده شده‌اند و ساید هر بازیکن با رنگ کارت مشخص است: '+dot('c')+' شهروند، '+dot('m')+' مافیا، '+dot('i')+' مستقل. سه نقطه‌ی بالای کارت شدت سابقه‌ی بازیکن است: یکی برای توصیه یا تذکر، دو تا برای اخطار و سه تا برای اخطار دوم، تعلیق یا سکوت.')+
-  D('فازها','بازی از «روز معارفه» شروع می‌شود. «فاز بعد» به ترتیب این مسیر را می‌رود: روز معارفه، شب معارفه، روز ۱، شب ۱، روز ۲ و همین‌طور ادامه. «قبلی» یک قدم برمی‌گردد. هر مورد با فازی که در آن ثبت شده در لاگ می‌ماند. بعد از هر تغییر فاز پیامی با دکمه‌ی «برگردان» می‌آید که اگر اشتباه زدی همان لحظه برش می‌گرداند. رنگ و آسمان بالای صفحه هم با روز و شب عوض می‌شود.')+
+  D('مدیریت بازی','بالای صفحه فاز فعلی است. زیرش شمارنده نشان می‌دهد چند نفر زنده‌اند و از هر ساید (شهروند، مافیا و مستقل) چند نفر مانده؛ بازیکنی که ساید ندارد جدا شمرده می‌شود. نوار رنگی زیر شمارنده نسبت سایدها را نشان می‌دهد. کارت‌ها به ترتیب صندلی چیده شده‌اند و ساید هر بازیکن با رنگ کارت مشخص است: '+dot('c')+' شهروند، '+dot('m')+' مافیا، '+dot('i')+' مستقل. بعد از اولین ثبت، سه خط باریک بالای کارت شدت سابقه را نشان می‌دهد: یک خط برای توصیه یا تذکر، دو خط برای اخطار و سه خط برای اخطار دوم، تعلیق یا سکوت.')+
+  D('فازها','بازی از «روز معارفه» شروع می‌شود. «فاز بعد» به ترتیب این مسیر را می‌رود: روز معارفه، شب معارفه، روز ۱، شب ۱، روز ۲ و همین‌طور ادامه. «قبلی» یک قدم برمی‌گردد. هر مورد با فازی که در آن ثبت شده در لاگ می‌ماند. بعد از هر تغییر فاز پیامی با دکمه‌ی «برگردان» می‌آید که اگر اشتباه زدی همان لحظه برش می‌گرداند. رنگ و آسمان بالای صفحه هم با روز و شب عوض می‌شود و خورشید جایش را به ماه می‌دهد. دکمه‌های فاز بعد از شروع بازی دیده می‌شوند.')+
   D('ثبت مورد','کارت بازیکن را لمس کن تا پنجره‌ی او باز شود. بخش‌ها از بالا به پایین: <ol><li><b>وضعیت در بازی:</b> «اجماع روز»، «کشته روز» یا «کشته شب»؛ بازیکن خارج می‌شود. «اجماع روز» بلافاصله ثبت می‌شود و در دو مورد دیگر می‌توانی دلیل بنویسی (اختیاری).</li><li><b>مرحله اول:</b> توصیه، تذکر، اخطار.</li><li><b>مرحله دوم:</b> تعلیق حق رأی، سکوت انضباطی (در همان روز)، اخراج انضباطی (خروج از بازی).</li><li><b>وضعیت اتصال:</b> دیس‌کانکت.</li><li><b>ساید پلیر:</b> ساید بازیکن را همین‌جا عوض کن.</li></ol>اگر بازیکنی هنوز اخطار نگرفته و تخلفش سنگین است، پنجره یادآوری می‌کند ولی می‌توانی مستقیم مرحله دوم را بزنی. بعد از دو اخطار روی کارت برچسب «مرحله دوم؟» می‌آید. تا وقتی بازی را شروع نکرده‌ای کارت‌ها باز نمی‌شوند.')+
   D('دلیل و تأیید','بعد از انتخاب توصیه، تذکر، اخطار، تعلیق، سکوت یا اخراج انضباطی، پنجره‌ی دلیل با چند دلیل آماده باز می‌شود. یکی را بزن یا دلیل خودت را بنویس. با زدن دلیل آماده، متن کادر جایش را می‌گیرد و اگر خودت چیزی بنویسی انتخاب آماده برداشته می‌شود. دلیل فقط برای «اخراج انضباطی» اجباری است (مثلاً توهین، فحاشی، دیتای نامتعارف) و تا دلیلی نباشد دکمه‌ی «تأیید و ثبت» فعال نمی‌شود. «کشته روز» و «کشته شب» دلیل آماده ندارند و «اجماع روز» دلیل نمی‌خواهد. بعد از هر ثبت، پیام پایین صفحه با «برگردان» همان مورد را حذف می‌کند و فلش → بالای پنجره‌ی دلیل به انتخاب نوع مورد برمی‌گردد.')+
   D('ساید و مستقل','ساید هر بازیکن سه حالت دارد: '+dot('c')+' شهروند، '+dot('m')+' مافیا، '+dot('i')+' مستقل. در ویزارد شروع تعیین می‌شود و بعدش می‌توانی از پایین پنجره‌ی هر بازیکن آن را عوض کنی. زدن دوباره‌ی همان ساید آن را خالی می‌کند. «مستقل» فقط یک نفر می‌تواند باشد؛ اگر کسی دیگر مستقل باشد پیام می‌آید.')+
   D('دیس‌کانکت','دیس‌کانکت از پنجره‌ی بازیکن، بخش «وضعیت اتصال» ثبت می‌شود. بازیکن از بازی خارج می‌شود، از شمارنده‌ی زنده‌ها کم می‌شود و در لاگ «این بازیکن دیس‌کانکت شد» ثبت می‌شود. اگر دوباره وصل شد، کارتش را باز کن و «برگشت به بازی» را بزن.')+
   D('خروج و برگشت بازیکن','بازیکن خارج‌شده کم‌رنگ می‌شود و دلیل خروجش (مثلاً «کشته در شب ۲») روی کارت می‌ماند. شمارنده هم او را از زنده‌ها کم می‌کند. با باز کردن کارت و زدن «برگشت به بازی» دوباره وارد بازی می‌شود و در لاگ هم ثبت می‌شود.'))}
  ${G('بعد از بازی',
-  D('پایان بازی','از شروع بازی، دکمه‌ی «اتمام بازی» پایین تب پلیرها است. با زدن آن، ساید برنده را انتخاب کن (در سناریوی مستقل‌دار سه گزینه و در بقیه دو گزینه) و «تأیید و اتمام» را بزن؛ ساید برنده و ساعت پایان خودکار در گزارش ثبت می‌شوند. «لغو» چیزی را تغییر نمی‌دهد. اگر اشتباه تمام کردی، «لغو اتمام بازی» را بزن.')+
-  D('لاگ','همه‌ی موارد به ترتیب فاز نشان داده می‌شوند: از روز معارفه در بالا شروع می‌شود و هر چه بازی جلو می‌رود پایین‌تر می‌آید (داخل هر فاز هم قدیمی‌ترین ثبت بالاتر است). هر ردیف ساعت ثبت، اسم و ساید بازیکن، نوع مورد و دلیل را دارد. عدد کنار اسم تب تعداد کل موارد است. با ✕ کنار هر ردیف آن را حذف می‌کنی و چند ثانیه می‌توانی «برگردان» را بزنی. بالای لاگ دکمه‌ی «ارسال عکس لاگ» هست که همه‌ی لاگ را در یک عکس می‌سازد و پنجره‌ی اشتراک‌گذاری را باز می‌کند، با همان ترتیب بالا به پایین (روز معارفه، شب معارفه، روز ۱ و ...).')+
-  D('گزارش و عکس','در تب «گزارش» سناریو و گردانندگان از ویزارد پر شده‌اند و می‌توانی ویرایششان کنی؛ تاریخ هم خودکار است. برای ساعت شروع و پایان دکمه‌ی «اکنون» ساعت را می‌گذارد و اگر هر دو پر باشند مدت بازی هم محاسبه می‌شود. بعد ساید برنده را انتخاب کن («مستقل» فقط وقتی هست که سناریو مستقل داشته باشد). «موارد پایانی» (دیس‌کانکتی‌ها، تخلف رفتاری، باگ و تجربه‌نگاری) متن آزاد است و فقط در همین فرم می‌ماند، داخل عکس نمی‌آید. «ارسال عکس گزارش» (بالای تب، وقتی فیلدهای لازم کامل باشند) یک عکس خلاصه می‌سازد: اطلاعات بازی، ساید برنده، تعداد هر ساید و چیدمان بازیکن‌ها با تاج برای برنده‌ها. اگر اشتراک‌گذاری در دستگاه باشد باز می‌شود، وگرنه عکس دانلود می‌شود. همین کار را می‌شود از منو ← «ذخیره عکس گزارش» هم کرد.'))}
+  D('پایان بازی','از شروع بازی، دکمه‌ی «اتمام بازی» در تب پلیرها، زیر آخرین کارت بازیکنان است. با زدن آن، ساید برنده را انتخاب کن (در سناریوی مستقل‌دار سه گزینه و در بقیه دو گزینه) و «تأیید و اتمام» را بزن؛ ساید برنده و ساعت پایان خودکار در گزارش ثبت می‌شوند. «لغو» چیزی را تغییر نمی‌دهد. اگر اشتباه تمام کردی، همان دکمه را دوباره بزن و «بله، لغو شود» را تأیید کن.')+
+  D('لاگ','همه‌ی موارد به ترتیب فاز نشان داده می‌شوند: از روز معارفه در بالا شروع می‌شود و هر چه بازی جلو می‌رود پایین‌تر می‌آید (داخل هر فاز هم قدیمی‌ترین ثبت بالاتر است). هر ردیف ساعت ثبت، اسم و ساید بازیکن، نوع مورد و دلیل را دارد. عدد کنار اسم تب تعداد کل موارد است. با دکمه‌ی دایره‌ی نیمه‌پر کنار هر ردیف می‌توانی آن مورد را به فاز دیگری ببری (مثلاً وقتی یادت رفته فاز را جلو ببری). با ✕ کنار هر ردیف آن را حذف می‌کنی و چند ثانیه می‌توانی «برگردان» را بزنی. بالای لاگ دکمه‌ی «ارسال عکس لاگ» هست که همه‌ی لاگ را در یک عکس می‌سازد و پنجره‌ی اشتراک‌گذاری را باز می‌کند، با همان ترتیب بالا به پایین (روز معارفه، شب معارفه، روز ۱ و ...).')+
+  D('گزارش و عکس','در تب «گزارش» سناریو و گردانندگان از ویزارد پر شده‌اند و می‌توانی ویرایششان کنی؛ تاریخ هم خودکار است. برای ساعت شروع و پایان دکمه‌ی «اکنون» ساعت را می‌گذارد و اگر هر دو پر باشند مدت بازی هم محاسبه می‌شود. بعد ساید برنده را انتخاب کن («مستقل» فقط وقتی هست که سناریو مستقل داشته باشد). «موارد پایانی» (دیس‌کانکتی‌ها، تخلف رفتاری، باگ و تجربه‌نگاری) متن آزاد است و فقط در همین فرم می‌ماند، داخل عکس نمی‌آید. «ارسال عکس گزارش» (بالای تب) یک عکس خلاصه می‌سازد: اطلاعات بازی، ساید برنده، تعداد هر ساید و چیدمان بازیکن‌ها با تاج برای برنده‌ها. اگر اشتراک‌گذاری در دستگاه باشد باز می‌شود، وگرنه عکس دانلود می‌شود. برای ساخت عکس این‌ها باید کامل باشند: گرداننده‌ی اول، سناریو، ساعت شروع، ساعت پایان، تاریخ و ساید برنده؛ اگر چیزی کم باشد برنامه فهرستش را نشان می‌دهد.'))}
  ${G('منو و تنظیمات',
-  D('منو','دکمه‌ی ☰ بالای صفحه‌ی مدیریت: <ol><li><b>تنظیمات:</b> تم، رنگ اصلی و نئون.</li><li><b>راهنما</b></li><li><b>بازی جدید</b></li></ol>فلش → بالای هر پنجره‌ای که از منو باز شده به منو برمی‌گرداند.')+
-  D('تنظیمات و ظاهر','از «تنظیمات» (یا «تم و رنگ» در لابی) تم تاریک یا روشن، رنگ اصلی و حالت نئون را عوض کن. رنگ اصلی برای تم تاریک و روشن جدا ذخیره می‌شود. رنگ‌ها در لابی، مدیریت و عکس گزارش اثر می‌گذارند.')+
-  D('بازی جدید','دکمه‌ی «بازی جدید» ته منو است و برای جلوگیری از پاک شدن اتفاقی دو بار زدن می‌خواهد: بار اول می‌پرسد «مطمئنی؟» و بعد از ۴ ثانیه لغو می‌شود. با بار دوم لاگ، بازیکن‌ها، سایدها و اطلاعات گزارش پاک می‌شود و برنامه به لابی برمی‌گردد. تم و رنگ می‌مانند. این کار برگشت ندارد، پس اگر عکس گزارش لازم داری اول بگیرش.')+
+  D('منو','دکمه‌ی ☰ بالای صفحه‌ی مدیریت: <ol><li><b>اسم بازیکنان:</b> نوشتن یا تغییر نام‌ها.</li><li><b>تنظیمات:</b> تم، پس‌زمینه، طرح کارت و نئون.</li><li><b>راهنما:</b> همین صفحه.</li><li><b>سازندگان مدار:</b> معرفی سازندگان و پشتیبانی.</li><li><b>بازی جدید:</b> پاک کردن بازی فعلی.</li></ol>فلش → بالای هر پنجره‌ای که از منو باز شده به منو برمی‌گرداند.')+
+  D('اسم بازیکنان','اسم‌ها فقط از منو ← «اسم بازیکنان» نوشته می‌شوند. برای هر صندلی اسم را بنویس (حداکثر ۳۰ حرف) و «ذخیره» را بزن؛ کادر خالی یعنی «بازیکن» با شماره‌ی صندلی. می‌توانی فهرستی را که هر اسمش در یک خط است در کادر بچسبانی تا بین صندلی‌ها پخش شود. بعد از شروع بازی تعداد صندلی‌ها ثابت است. با «بازی جدید» اسم‌ها پاک می‌شوند.')+
+  D('تنظیمات و ظاهر','از منو ← «تنظیمات» (یا «تم و ظاهر» در لابی) همه‌چیز در یک صفحه و با نمونه‌ی تصویری است: <ol><li><b>تم:</b> روشن: عاج، مروارید، رزگلد. تیره: اونیکس، زمرد، یاقوت کبود.</li><li><b>پس‌زمینه:</b> مدار، ساده، هاله، خطوط مورب، شبکه، حلقه‌ها، غروب.</li><li><b>طرح کارت بازیکنان:</b> کلاسیک، نواری، مینیمال، رنگی.</li><li><b>نئون:</b> دکمه‌ی بالای صفحه؛ دور کارت‌ها هاله‌ی رنگی می‌اندازد.</li></ol>انتخاب‌ها روی همین گوشی ذخیره می‌شوند.')+
+  D('بازی جدید','دکمه‌ی «بازی جدید» ته منو است و برای جلوگیری از پاک شدن اتفاقی دو بار زدن می‌خواهد: بار اول می‌پرسد «مطمئنی؟» و بعد از ۴ ثانیه لغو می‌شود. با بار دوم لاگ، بازیکن‌ها و اسم‌هایشان، سایدها و اطلاعات گزارش پاک می‌شود و برنامه به لابی برمی‌گردد. تم، پس‌زمینه و طرح کارت می‌مانند. این کار برگشت ندارد، پس اگر عکس گزارش لازم داری اول بگیرش.')+
   D('ذخیره، دکمه‌ی برگشت و آفلاین','همه‌چیز خودکار روی همین گوشی ذخیره می‌شود و با بستن برنامه از بین نمی‌رود، اما بین گوشی‌ها منتقل نمی‌شود. دکمه‌ی برگشت گوشی هیچ‌وقت از برنامه خارج نمی‌کند: اول پنجره‌ها را می‌بندد، بعد به تب قبلی می‌رود. برنامه و فونت‌ها بعد از اولین ورود با اینترنت کش می‌شوند و بعدش آفلاین هم کار می‌کند.'))}
  <p class="hnone" id="hnone" hidden>موردی پیدا نشد. با کلمه‌ی دیگری امتحان کن.</p>
  </div>`,sh=>{
@@ -970,12 +1025,13 @@ async function shareLog(){
 $('#lgh').onclick=shareLog;
 let armed=false,at;
 const IC=d=>`<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
-const MI={pl:IC('<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 4.5"/>'),ab:IC('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),sd:IC('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),set:IC('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),help:IC('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'),img:IC('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),ng:IC('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>')};
+const MI={nm:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',pl:IC('<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 4.5"/>'),ab:IC('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),sd:IC('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),set:IC('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),help:IC('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'),img:IC('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),ng:IC('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>')};
 function openMenu(){BK=null;armed=false;clearTimeout(at);store('md2-menu-seen','1');$('#menu').classList.add('seen');
  const it=(k,t,d,c)=>`<button class="mi${c?' '+c:''}" data-m="${k}"><span class="mic">${MI[k]}</span><span><b>${t}</b><small>${d}</small></span></button>`;
  openSh(`<div class="row"><h3>منو</h3><button class="x" id="mx" aria-label="بستن">${XI}</button></div>
- <div class="mn">${it('set','تنظیمات','تم، رنگ اصلی و حالت نئون')}${it('help','راهنما','آموزش کار با برنامه')}${it('ab','سازندگان مدار','سازندگان - پشتیبانی')}${it('ng','بازی جدید','همه‌چیز پاک می‌شود و بازی تازه شروع می‌شود','dn')}</div>`,sh=>{
+ <div class="mn">${it('nm','اسم بازیکنان','نوشتن یا تغییر نام‌ها')}${it('set','تنظیمات','تم، پس‌زمینه، طرح کارت و نئون')}${it('help','راهنما','آموزش کار با برنامه')}${it('ab','سازندگان مدار','سازندگان - پشتیبانی')}${it('ng','بازی جدید','همه‌چیز پاک می‌شود و بازی تازه شروع می‌شود','dn')}</div>`,sh=>{
   sh.querySelector('#mx').onclick=closeSh;
+  sh.querySelector('[data-m=nm]').onclick=()=>{BK=openMenu;openSetup()};
     sh.querySelector('[data-m=set]').onclick=()=>{BK=openMenu;openSettings()};
   sh.querySelector('[data-m=help]').onclick=()=>{BK=openMenu;openHelp()};
   sh.querySelector('[data-m=ab]').onclick=()=>{BK=openMenu;openAbout()};
@@ -998,34 +1054,6 @@ function openAbout(){
    let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(e){}
    if(ok){toast('آیدی کپی شد');return}
    try{navigator.clipboard.writeText(t).then(()=>toast('آیدی کپی شد'),()=>toast('کپی نشد؛ آیدی: '+t))}catch(e){toast('کپی نشد؛ آیدی: '+t)}}})}
-function goReport(id){closeSh();if(S.tab!=='report')setTab('report');setTimeout(()=>{const e=$('#'+id);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.focus()}},400)}
-function openQuick(){BK=null;
- const unset=S.players.filter(p=>!SD[p.side]).length,I=S.info,N=S.players.length;
- const items=[['sd','ساید بازیکن‌ها',unset?fa(unset)+' نفر بدون ساید':'همه مشخص شده‌اند',!unset,()=>{BK=openQuick;openSideFlow()}],
-  ['g','گرداننده',(I.g1||'').trim()?(I.g1+((I.g2||'').trim()?' و '+I.g2:'')):'هنوز نوشته نشده',!!(I.g1||'').trim(),()=>goReport('g1')],
-  ['sc','سناریو',(I.scenario||'').trim()||'هنوز نوشته نشده',!!(I.scenario||'').trim(),()=>goReport('scenario')]];
- const done=items.filter(x=>x[3]).length,C=2*Math.PI*60;
- const row=([k,t,d,ok],i)=>`<button class="mi${ok?' ok':''}" data-r="${i}"><span class="mic">${ok?IC('<path d="M5 12.5l4.5 4.5L19 7.5"/>'):IC('<circle cx="12" cy="12" r="7"/>')}</span><span><b>${t}</b><small>${esc(d)}</small></span></button>`;
- openSh(`<div class="row"><h3>آماده‌سازی بازی</h3><button class="x" id="qx" aria-label="بستن">${XI}</button></div>
- <div class="pg2"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="60" class="pgt"/><circle id="pgc" cx="75" cy="75" r="60" class="pgf" transform="rotate(-90 75 75)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/><g id="pgd" style="transform-origin:75px 75px;transform:rotate(0deg)"><circle cx="75" cy="15" r="6" class="pgp"/></g></svg>
- <div class="pgn"><b>${fa(done)}</b><small>از ${fa(items.length)}</small></div></div>
- <p class="pgm">${done===items.length?'همه‌چیز آماده است':'برای شروع، موارد زیر را کامل کن'}</p>
- <div class="sub" style="margin-top:6px">تعداد بازیکن‌ها</div>
- <div class="spn"><button id="qm" aria-label="کم کردن">−</button><div><b>${fa(N)}</b><small>نفر</small></div><button id="qp" aria-label="اضافه کردن">+</button></div>
- <div class="mn" style="margin-top:12px">${items.map(row).join('')}</div>
- ${done===items.length?'<button class="go" id="pgo" style="margin-top:12px">شروع بازی (ثبت ساعت شروع)</button>':''}`,sh=>{
-  sh.querySelector('#qx').onclick=closeSh;
-  const setN=n=>{if(n<MINS||n>MAXS||n===S.players.length)return;const oP=S.players.map(p=>({...p})),oL=S.log.slice(),oU=S.uid;
-   if(n<S.players.length){S.players=S.players.slice(0,n);const keep=new Set(S.players.map(p=>p.id));S.log=S.log.filter(e=>keep.has(e.pid))}
-   else while(S.players.length<n)S.players.push({id:S.uid++,name:seat(S.players.length)});
-   save();renderAll();openQuick();
-   if(oL.length>S.log.length)toast('ثبت‌های صندلی‌های حذف‌شده پاک شد',()=>{S.players=oP;S.log=oL;S.uid=oU;save();renderAll()})};
-  const m=sh.querySelector('#qm'),p=sh.querySelector('#qp');m.disabled=N<=MINS;p.disabled=N>=MAXS;
-  m.onclick=()=>setN(N-1);p.onclick=()=>setN(N+1);
-  sh.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>items[+b.dataset.r][4]());
-  const g=sh.querySelector('#pgo');if(g)g.onclick=()=>{if(!(S.info.start||'').trim()){S.info.start=hm();save();sync()}closeSh();toast('بازی شروع شد؛ ساعت '+pd(S.info.start)+' ثبت شد')};
-  setTimeout(()=>{const c=sh.querySelector('#pgc'),d=sh.querySelector('#pgd');if(c)c.style.strokeDashoffset=C*(1-done/items.length);if(d)d.style.transform='rotate('+360*done/items.length+'deg)'},80)})}
-
 /* ===== ویزارد شروع بازی ===== */
 let ZW=null;
 const wzPl=(i,n)=>{const M=Math.floor(n/2),q=i+1;if(n%2&&q===M+1)return'grid-column:1/-1;grid-row:'+q+';justify-self:center;width:calc(50% - 5px)';return q<=M?'grid-column:2;grid-row:'+q:'grid-column:1;grid-row:'+(n-q+1)};
@@ -1042,7 +1070,7 @@ function wz(){const e=$('#wz'),sy=e.scrollTop,st=ZW.st,N=7,n=ZW.n,m=ZW.maf.size,
  else if(st===0){ok=!!ZW.sc.trim();b=`<p class="wzq">اسم سناریو را بنویس</p><input class="in" id="wsc" autocomplete="off" placeholder="مثلاً: مافیا کلاسیک" value="${esc(ZW.sc)}">`}
  else if(st===1){ok=!!(ZW.g1.trim()||ZW.g2.trim());b=`<p class="wzq">اسم گرداننده را وارد کن</p><p class="wzn" style="margin:-6px 0 12px">حداقل یک گرداننده کافی است؛ گرداننده‌ی دوم اختیاری است.</p><div class="fld"><label for="wg1">گرداننده اول</label><input class="in" id="wg1" autocomplete="off" value="${esc(ZW.g1)}"></div><div class="fld" style="margin-top:12px"><label for="wg2">گرداننده دوم</label><input class="in" id="wg2" autocomplete="off" value="${esc(ZW.g2)}"></div>`}
  else{const ni=ZW.hasInd?1:0,K={c:n-m-ni,m,i:ni},r=(a,v)=>`<div class="sfi"><span>${a}</span><b>${esc(v||'—')}</b></div>`;
-  b=`<p class="wzq">همه‌چیز آماده است</p><div class="sfn">${(ZW.hasInd?['c','m','i']:['c','m']).map(k=>`<div style="--k:var(--${k})"><b>${fa(K[k])}</b><small>${SD[k]} ${SN[k]}</small></div>`).join('')}</div>${r('تعداد بازیکنان',fa(n)+' نفر')}${r('سناریو',ZW.sc.trim())}${r('گرداننده‌ها',[ZW.g1.trim(),ZW.g2.trim()].filter(Boolean).join(' و '))}`}
+  b=`<p class="wzq">همه‌چیز آماده است</p><div class="sfn">${(ZW.hasInd?['c','m','i']:['c','m']).map(k=>`<div style="--k:var(--${k})"><b>${fa(K[k])}</b><small><i class="sdot" style="--k:var(--${k})"></i>${SN[k]}</small></div>`).join('')}</div>${r('تعداد بازیکنان',fa(n)+' نفر')}${r('سناریو',ZW.sc.trim())}${r('گرداننده‌ها',[ZW.g1.trim(),ZW.g2.trim()].filter(Boolean).join(' و '))}`}
  e.innerHTML=`<div class="wzi"><div class="row"><div><small style="color:var(--mu)">شروع بازی · مرحله‌ی ${fa(st+1)} از ${fa(N)}</small><h3>${T[st]}</h3></div><button class="x" id="wzx" aria-label="بستن">${XI}</button></div><div class="sfp"><i style="width:${Math.round((st+1)/N*100)}%"></i></div><div class="wzb">${b}</div><div class="sff wzf">${st?'<button class="chip" id="wpv">قبلی</button>':''}${st===6?'<button class="chip pri" id="wfin">شروع بازی</button>':st===4?'':`<button class="chip pri" id="wnx"${ok?'':' disabled'}>بعدی</button>`}</div></div>`;
  e.hidden=false;e.scrollTop=sy;
  const q=x=>e.querySelector(x),go=d=>{ZW.st+=d;wz();e.scrollTop=0};
