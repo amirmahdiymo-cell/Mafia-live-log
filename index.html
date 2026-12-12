@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مدار">
 <title>مدار</title>
-<script>try{var d=document.documentElement,L=localStorage,k=L.getItem('md2-skin');if(['ivory','pearl','rose','onyx','emerald','sapphire'].indexOf(k)<0){var o=L.getItem('md2-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');k=o==='light'?'ivory':'onyx'}d.dataset.skin=k;d.dataset.theme=['ivory','pearl','rose'].indexOf(k)<0?'dark':'light';d.dataset.neon=L.getItem('md2-neon')||'0';d.dataset.bg=L.getItem('md2-bg')||'orbit';d.dataset.card=L.getItem('md2-card')||'classic'}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.skin='onyx'}</script>
+<script>try{var d=document.documentElement,L=localStorage,k=L.getItem('md2-skin');if(['ivory','pearl','rose','onyx','emerald','sapphire'].indexOf(k)<0){var o=L.getItem('md2-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');k=o==='light'?'ivory':'onyx'}d.dataset.skin=k;d.dataset.theme=['ivory','pearl','rose'].indexOf(k)<0?'dark':'light';d.dataset.neon=L.getItem('md2-neon')||'0';d.dataset.bg=L.getItem('md2-bg')||'orbit';d.dataset.card=L.getItem('md2-card')||'classic';k=L.getItem('md2-clk');d.dataset.clk='pill'}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.skin='onyx'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;600;800&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
 <!-- فونت‌های آفلاین: در بیلد APK خودکار داخل پوشه‌ی fonts قرار می‌گیرند. اگر نبودند، بی‌صدا رد می‌شود -->
@@ -454,6 +454,75 @@ html.has-end main{padding-bottom:0}
 .g-moon .tw{animation:gtw 3.5s ease-in-out infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}@keyframes gtw{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.g-sun .rays,.g-moon .tw{animation:none}}
+/* ===== ساعت بازی (وسط هدر) ===== */
+.r1 .logo{flex:none}
+.hmid{position:relative;flex:1;min-width:0;height:46px;display:grid;place-items:center;margin-inline:4px}
+.hor{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hor1,.hor2{fill:none;stroke:var(--ac);stroke-width:1}
+.hor1{opacity:.42}.hor2{opacity:.22;stroke-width:.8}
+.hglow{fill:var(--ac);opacity:.28}.hc{fill:#fff3cf;filter:drop-shadow(0 0 4px var(--ac))}
+
+html.lobby-on .hmid{display:none}
+@media (prefers-reduced-motion:reduce){.hdt{display:none}}
+.gtm{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:99px;direction:ltr;color:var(--tx);
+ border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--bg) 72%,transparent);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 var(--hl),0 6px 14px -8px var(--ac);transition:transform .12s}
+.gtm:active{transform:scale(.95)}
+.gtm[hidden]{display:none}
+.gv{font:800 14px/1 var(--f);letter-spacing:.04em;white-space:nowrap}
+.gc{animation:gcb 1s steps(1) infinite}
+@keyframes gcb{50%{opacity:.25}}
+.gd{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);animation:gtp 2s ease-in-out infinite}
+@keyframes gtp{50%{opacity:.35;transform:scale(.7)}}
+/* آنالوگ */
+.ga{width:26px;height:26px;flex:none;overflow:visible}
+.ga .gf{fill:color-mix(in srgb,var(--ac) 10%,transparent);stroke:var(--ac);stroke-width:1.6}
+.ga .gk{stroke:var(--mu);stroke-width:1.4;stroke-linecap:round}
+.ga .gha,.ga .gma{stroke:var(--tx);stroke-linecap:round}.ga .gha{stroke-width:2.4}.ga .gma{stroke-width:1.8}
+.ga .gsa{stroke:var(--ac);stroke-width:1;stroke-linecap:round}
+.ga .gcp{fill:var(--ac)}
+/* مداری */
+.gorb{position:relative;flex:none;width:26px;height:26px;border-radius:50%;border:1.3px solid color-mix(in srgb,var(--ac) 55%,transparent);animation:gos 6s linear infinite}
+.gorb::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ac);opacity:.6}
+.gorb i{position:absolute;top:-4px;left:50%;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff3cf;box-shadow:0 0 7px 1px var(--ac)}
+@keyframes gos{to{transform:rotate(360deg)}}
+/* پایان بازی */
+.gtm.done{color:var(--mu)}.gtm.done *{animation:none!important}.gtm.done .gd{background:var(--mu);box-shadow:none}.gtm.done .gc{opacity:1}
+.gtm.done .gorb{border-color:var(--ln)}.gtm.done .gorb i{background:var(--mu);box-shadow:none}
+.gtm.done .gsa{filter:none}
+@media (prefers-reduced-motion:reduce){.gc,.gd,.gorb{animation:none}}
+/* پیش‌نمایش در تنظیمات */
+.clp{display:grid!important;place-items:center;background:var(--s1);border:1px solid var(--ln)}
+.clp .gtm{pointer-events:none;zoom:.5;box-shadow:none;margin:0}
+.clp-off::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--mu);opacity:.7;transform:rotate(-35deg)}
+.setc .chip{min-height:32px;padding:2px 12px;font-size:12px}
+
+.clp .gv{letter-spacing:0}
+
+/* داک یکپارچه‌ی بالا: تب‌ها + چرخ‌دنده */
+.stk .wrap{display:flex;align-items:center;width:calc(100% - 24px);max-width:536px;padding:5px;border-radius:28px;border:1px solid var(--ln);background:var(--s1);box-shadow:0 12px 30px -14px var(--sh)}
+.stk .seg{flex:1;min-width:0;border:0;background:none;box-shadow:none;padding:0}
+.stk .seg button{flex-direction:column;gap:1px;min-height:52px;font-size:12px;border-radius:22px}
+.gbtn{flex:none;width:56px;height:52px;display:grid;place-items:center;border:0;border-inline-start:1px solid var(--ln);background:none;color:var(--ac)}
+.gbtn .ic{width:23px;height:23px}
+.gbtn:active{transform:scale(.93)}
+
+/* ===== بروزرسانی (بازار) ===== */
+#upd{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 20px);background:#050608e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:updIn .35s ease both;overflow:auto}
+#upd .uc{width:100%;max-width:420px;margin:auto;background:#131318;border:1px solid #e6c37a33;border-radius:22px;padding:26px 22px 22px;text-align:center;color:#f3efe6;font-family:var(--f);box-shadow:0 20px 60px #000c,0 0 40px #e6c37a14}
+#upd .ui{width:64px;height:64px;margin:-58px auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3d58f,#c8942f);color:#1a1206;box-shadow:0 6px 24px #e6c37a55}
+#upd .ui svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#upd h2{margin:0 0 6px;font-size:20px;font-weight:800;color:#e6c37a}
+#upd .ub{display:inline-block;margin:2px 0 14px;padding:2px 12px;border-radius:12px;font-size:13px;font-weight:700;background:#ff9f1a22;color:#ffa726}
+#upd .ub.opt{background:#62d6a022;color:#62d6a0}
+#upd ol{list-style:none;margin:0 0 20px;padding:0;text-align:right;display:grid;gap:10px}
+#upd li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.7;color:#e9e4d8}
+#upd li i{font-style:normal;flex:none;min-width:24px;height:24px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#e6c37a1f;color:#e6c37a}
+#upd .go{width:100%;height:50px;border-radius:14px;font-weight:800;font-size:16px;color:#08140d;background:linear-gradient(135deg,#4caf50,#2f8a3d);box-shadow:0 6px 20px #4caf5044}
+#upd .go:active{transform:scale(.98)}
+#upd .lt{margin-top:10px;width:100%;height:42px;border-radius:12px;font-size:14px;color:#9a9486}
+#upd .hn{margin-top:12px;font-size:12px;color:#9a9486;line-height:1.7}
+@keyframes updIn{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -467,6 +536,7 @@ html.has-end main{padding-bottom:0}
 </div>
 <header class="top"><div class="wrap">
  <div class="r1"><span class="logo">مدار</span>
+  <div class="hmid"><svg class="hor" viewBox="0 0 200 44" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="rotate(-5 100 22)"><ellipse class="hor1" cx="100" cy="22" rx="98" ry="11"/><ellipse class="hor2" cx="100" cy="22" rx="70" ry="6"/><g class="hdt"><circle r="5" class="hglow"/><circle r="2.1" class="hc"/><animateMotion dur="9s" repeatCount="indefinite" path="M198,22 a98,11 0 1,0 -196,0 a98,11 0 1,0 196,0"/></g></g></svg><button class="gtm" id="gtm" type="button" hidden aria-label="مدت بازی؛ رفتن به لاگ"></button></div>
   <button class="ib pr" id="menu" type="button" aria-label="منو"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
  <div class="hero" id="hero">
   <div class="sky sky-day"></div><div class="sky sky-night"></div>
@@ -478,7 +548,7 @@ html.has-end main{padding-bottom:0}
   <div class="phase-btns"><button class="hbtn hp" id="wgo" type="button">شروع بازی<svg class="ic" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button><button class="hbtn hp" id="nx" type="button">فاز بعد<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="hbtn hg" id="pv" type="button" aria-label="فاز قبلی">قبلی</button></div>
  </div>
 </div></header>
-<div class="stk"><div class="wrap"><nav class="seg" id="tabs"></nav></div></div>
+<div class="stk"><div class="wrap"><nav class="seg" id="tabs"></nav><button class="gbtn" id="gear" type="button" aria-label="تنظیمات"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
 <main class="wrap">
  <section id="v-players"><div class="tally" id="tally"></div><div class="pt" id="pt"></div><div class="pg" id="pg"></div></section>
  <section id="v-log" hidden><div class="lgb" id="lgb"><button class="chip pri" id="lgh" type="button">ارسال عکس لاگ</button></div><div id="ll"></div></section>
@@ -720,7 +790,8 @@ function openSettings(){const d=document.documentElement.dataset,on=(a,b)=>a===b
  openSh(`<div class="setc"><div class="row"><h3>تنظیمات</h3><button class="chip${d.neon==='1'?' on':''}" id="neon">نئون: ${d.neon==='1'?'روشن':'خاموش'}</button><button class="x" id="stg" aria-label="بستن">${XI}</button></div>
  <div class="sub">تم</div><div class="thm">${SKINS.map(([k,n,,bg,ac,tx])=>`<button${on(d.skin,k)} data-sk="${k}" style="--b:${bg};--a:${ac};--t:${tx}"><i></i>${n}</button>`).join('')}</div>
  <div class="sub">پس‌زمینه</div><div class="pvg">${BGS.map(([k,n])=>`<button${on(d.bg,k)} data-bgk="${k}"><i class="bgp bgp-${k}"></i>${n}</button>`).join('')}</div>
- <div class="sub">طرح کارت بازیکنان</div><div class="pvg">${CARDS.map(([k,n])=>`<button${on(d.card,k)} data-cd="${k}"><i class="cdp cdp-${k}"><em>۱</em><u></u></i>${n}</button>`).join('')}</div></div>`,s=>{
+ <div class="sub">طرح کارت بازیکنان</div><div class="pvg">${CARDS.map(([k,n])=>`<button${on(d.card,k)} data-cd="${k}"><i class="cdp cdp-${k}"><em>۱</em><u></u></i>${n}</button>`).join('')}</div>
+ </div>`,s=>{
   s.querySelector('#stg').onclick=closeSh;
   s.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const y=$('#sheet').scrollTop,x=SKINS.find(v=>v[0]===b.dataset.sk);d.skin=x[0];d.theme=x[2];store('md2-skin',d.skin);openSettings();$('#sheet').scrollTop=y;draw()});
   const pick=(sel,key,val)=>s.querySelectorAll(sel).forEach(b=>b.onclick=()=>{const y=$('#sheet').scrollTop;d[key]=b.getAttribute(val);store('md2-'+key,d[key]);openSettings();$('#sheet').scrollTop=y;fitTags()});
@@ -757,7 +828,7 @@ function openHelp(){
  ${G('منو و تنظیمات',
   D('منو','دکمه‌ی ☰ بالای صفحه‌ی مدیریت: <ol><li><b>اسم بازیکنان:</b> نوشتن یا تغییر نام‌ها.</li><li><b>تنظیمات:</b> تم، پس‌زمینه، طرح کارت و نئون.</li><li><b>راهنما:</b> همین صفحه.</li><li><b>سازندگان مدار:</b> معرفی سازندگان و پشتیبانی.</li><li><b>بازی جدید:</b> پاک کردن بازی فعلی.</li></ol>فلش → بالای هر پنجره‌ای که از منو باز شده به منو برمی‌گرداند.')+
   D('اسم بازیکنان','اسم‌ها فقط از منو ← «اسم بازیکنان» نوشته می‌شوند. برای هر صندلی اسم را بنویس (حداکثر ۳۰ حرف) و «ذخیره» را بزن؛ کادر خالی یعنی «بازیکن» با شماره‌ی صندلی. می‌توانی فهرستی را که هر اسمش در یک خط است در کادر بچسبانی تا بین صندلی‌ها پخش شود. بعد از شروع بازی تعداد صندلی‌ها ثابت است. با «بازی جدید» اسم‌ها پاک می‌شوند.')+
-  D('تنظیمات و ظاهر','از منو ← «تنظیمات» (یا «تم و ظاهر» در لابی) همه‌چیز در یک صفحه و با نمونه‌ی تصویری است: <ol><li><b>تم:</b> روشن: عاج، مروارید، رزگلد. تیره: اونیکس، زمرد، یاقوت کبود.</li><li><b>پس‌زمینه:</b> مدار، ساده، هاله، خطوط مورب، شبکه، حلقه‌ها، غروب.</li><li><b>طرح کارت بازیکنان:</b> کلاسیک، نواری، مینیمال، رنگی.</li><li><b>نئون:</b> دکمه‌ی بالای صفحه؛ دور کارت‌ها هاله‌ی رنگی می‌اندازد.</li></ol>انتخاب‌ها روی همین گوشی ذخیره می‌شوند.')+
+  D('تنظیمات و ظاهر','از چرخ‌دنده‌ی کنار تب‌ها یا منو ← «تنظیمات» (در لابی «تم و ظاهر») همه‌چیز در یک صفحه و با نمونه‌ی تصویری است: <ol><li><b>تم:</b> روشن: عاج، مروارید، رزگلد. تیره: اونیکس، زمرد، یاقوت کبود.</li><li><b>پس‌زمینه:</b> مدار، ساده، هاله، خطوط مورب، شبکه، حلقه‌ها، غروب.</li><li><b>طرح کارت بازیکنان:</b> کلاسیک، نواری، مینیمال، رنگی.</li><li><b>نئون:</b> دکمه‌ی بالای صفحه؛ دور کارت‌ها هاله‌ی رنگی می‌اندازد.</li></ol>انتخاب‌ها روی همین گوشی ذخیره می‌شوند.')+
   D('بازی جدید','دکمه‌ی «بازی جدید» ته منو است و برای جلوگیری از پاک شدن اتفاقی دو بار زدن می‌خواهد: بار اول می‌پرسد «مطمئنی؟» و بعد از ۴ ثانیه لغو می‌شود. با بار دوم لاگ، بازیکن‌ها و اسم‌هایشان، سایدها و اطلاعات گزارش پاک می‌شود و برنامه به لابی برمی‌گردد. تم، پس‌زمینه و طرح کارت می‌مانند. این کار برگشت ندارد، پس اگر عکس گزارش لازم داری اول بگیرش.')+
   D('ذخیره، دکمه‌ی برگشت و آفلاین','همه‌چیز خودکار روی همین گوشی ذخیره می‌شود و با بستن برنامه از بین نمی‌رود، اما بین گوشی‌ها منتقل نمی‌شود. دکمه‌ی برگشت گوشی هیچ‌وقت از برنامه خارج نمی‌کند: اول پنجره‌ها را می‌بندد، بعد به تب قبلی می‌رود. برنامه و فونت‌ها بعد از اولین ورود با اینترنت کش می‌شوند و بعدش آفلاین هم کار می‌کند.'))}
  <p class="hnone" id="hnone" hidden>موردی پیدا نشد. با کلمه‌ی دیگری امتحان کن.</p>
@@ -1099,14 +1170,109 @@ function lbReset(){lbArm=false;clearTimeout(lbT);const b=$('#lbgo');b.classList.
 $('#lbgo').onclick=()=>{if(S.started){if(!lbArm){lbArm=true;const b=$('#lbgo');b.classList.add('armed');b.querySelector('span').textContent='بازی قبلی پاک می‌شود؛ دوباره بزن';lbT=setTimeout(lbReset,4000);return}lbReset();S=def();paint=false;save();sync();renderAll()}openWizard()};
 $('#lbcont').onclick=()=>{LOBBY=0;renderAll();scrollTo(0,0)};
 $('#lbhelp').onclick=()=>{BK=null;openHelp()};
-$('#lbtheme').onclick=()=>{BK=null;openSettings()};
-function renderAll(){renderTop();renderPlayers();renderDock();renderPaint();renderLog()}
+$('#lbtheme').onclick=$('#gear').onclick=()=>{BK=null;openSettings()};
+
+/* ===== ساعت بازی ===== */
+const CLKS=[['off','خاموش'],['pill','کپسولی'],['analog','آنالوگ'],['orbit','مداری']];
+function clkHTML(k){
+ const t='<b class="gv"><span data-h>۰۰</span><span class="gc">:</span><span data-m>۰۰</span>'+'<span class="gc gc2">:</span><span data-s class="gs">۰۰</span></b>';
+ if(k==='analog')return '<svg class="ga" viewBox="0 0 40 40" aria-hidden="true"><circle class="gf" cx="20" cy="20" r="18"/><path class="gk" d="M20 3.5v3M36.5 20h-3M20 36.5v-3M3.5 20h3"/><line class="gha" data-hh x1="20" y1="20" x2="20" y2="11"/><line class="gma" data-hm x1="20" y1="20" x2="20" y2="7"/><line class="gsa" data-hs x1="20" y1="22" x2="20" y2="5"/><circle class="gcp" cx="20" cy="20" r="2"/></svg>'+t;
+ if(k==='orbit')return '<span class="gorb" aria-hidden="true"><i></i></span>'+t;
+ return '<i class="gd"></i>'+t}
+function clkFill(r,h,m,s){
+ const q=x=>r.querySelector(x),pad=n=>pd(String(n).padStart(2,'0'));
+ const a=q('[data-h]'),b=q('[data-m]'),c=q('[data-s]');if(a)a.textContent=pad(h);if(b)b.textContent=pad(m);if(c)c.textContent=pad(s);
+ const hh=q('[data-hh]');if(hh){hh.setAttribute('transform','rotate('+(((h%12)+m/60)*30)+' 20 20)');q('[data-hm]').setAttribute('transform','rotate('+((m+s/60)*6)+' 20 20)');q('[data-hs]').setAttribute('transform','rotate('+(s*6)+' 20 20)')}
+}
+/* بدون Intl و بدون وابستگی به منطقه‌ی زمانی گوشی: تهران = UTC+3:30 */
+const TZ=12600000,tHM=ts=>{const t=new Date(ts+TZ);return String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0')};
+const enD=v=>String(v).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)),HMR=/^\s*([0-9]{1,2}):([0-9]{2})\s*$/;
+/* لحظه‌ی دقیق را فقط وقتی معتبر می‌دانیم که با ساعت نوشته‌شده (دقیقه) بخواند؛ وگرنه ثانیه را ۰۰ فرض می‌کنیم */
+function clkStamp(key,str){
+ const m=HMR.exec(enD(str||''));if(!m)return null;
+ const norm=String(+m[1]).padStart(2,'0')+':'+m[2],tk=key+'Ts';
+ if(S.info[tk]&&tHM(S.info[tk])===norm&&Date.now()-S.info[tk]<172800000)return S.info[tk];
+ const now=Date.now();
+ if(tHM(now)===norm){S.info[tk]=now;try{save()}catch(e){}return now}
+ delete S.info[tk];
+ let c=Math.floor((now+TZ)/86400000)*86400000+(+m[1]*60+ +m[2])*60000-TZ;if(c>now)c-=86400000;return c}
+let GTK='';
+function renderGT(){
+ const b=document.getElementById('gtm');if(!b)return;
+ const k='pill';
+ if(!S.started||!S.info||!S.info.start){b.hidden=true;return}
+ const st=clkStamp('start',S.info.start);if(st==null){b.hidden=true;return}
+ let ms,fin=S.over&&S.info.finish?clkStamp('finish',S.info.finish):null;
+ if(fin!=null){ms=fin-st;if(ms<0)ms+=86400000}else ms=Date.now()-st;
+ if(ms<0)ms=0;
+ const tot=Math.floor(ms/1000),h=Math.floor(tot/3600),m=Math.floor(tot%3600/60),s=tot%60,key=k;
+ if(GTK!==key){GTK=key;b.className='gtm';b.innerHTML=clkHTML(k)}
+ b.classList.toggle('done',fin!=null);
+ clkFill(b,h,m,s);b.hidden=false}
+setInterval(()=>{try{renderGT()}catch(e){}},1000);
+['visibilitychange','focus','pageshow','resume'].forEach(ev=>(ev==='visibilitychange'?document:window).addEventListener(ev,()=>{try{renderGT()}catch(e){}}));
+try{if(CAPAPP)CAPAPP.addListener('appStateChange',()=>{try{renderGT()}catch(e){}})}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gtm'))goTab('log')});
+function renderAll(){renderTop();renderPlayers();renderDock();renderPaint();renderLog();renderGT()}
 document.fonts&&document.fonts.ready.then(draw);
 sync();renderAll();if(S.tab==='report')draw();
 if(!CAPAPP){try{history.replaceState({mdBase:1},'');history.pushState({mdApp:1},'')}catch(e){}}
 })();
 /* آفلاین: برنامه و فونت‌های نستعلیق در اولین ورود با اینترنت کش می‌شوند */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+
+<script>
+/* ===== سیستم بروزرسانی اجباری / اختیاری (بازار) =====
+   هر بار نسخه‌ی جدید می‌دهی:
+   ۱) APP_VERSION همین‌جا را بالا ببر  ۲) فایل version.json را در گیت‌هاب آپدیت کن */
+(function(){
+const APP_VERSION=1;                                   // شماره‌ی نسخه‌ی همین فایل (عدد صحیح)
+const BAZAAR_PKG='ir.mafia.live.log';               // ← پکیج‌نیم واقعی اپ در بازار را بگذار
+const VERSION_URL='https://raw.githubusercontent.com/amirmahdiymo-cell/Mafia-live-log/main/version.json';
+const BAZAAR_APP='bazaar://details?id='+BAZAAR_PKG;
+const BAZAAR_WEB='https://cafebazaar.ir/app/'+BAZAAR_PKG;
+const SKIP_KEY='md2-upd-skip';
+let shown=false,lastCheck=0;
+const toFa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function openStore(){
+  const droid=/android/i.test(navigator.userAgent);
+  if(!droid){window.open(BAZAAR_WEB,'_blank');return}
+  let left=false;const onHide=()=>{if(document.hidden)left=true};
+  document.addEventListener('visibilitychange',onHide);
+  location.href=BAZAAR_APP;                              // بازار نصب باشد → مستقیم صفحه‌ی اپ
+  setTimeout(()=>{document.removeEventListener('visibilitychange',onHide);if(!left)window.open(BAZAAR_WEB,'_blank')},1600); // نصب نبود → وب بازار
+}
+function show(v,force){
+  if(shown)return;shown=true;
+  const d=document.createElement('div');d.id='upd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  const card=document.createElement('div');card.className='uc';
+  card.innerHTML='<div class="ui"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></div><h2></h2><div class="ub"></div><ol></ol>';
+  card.querySelector('h2').textContent=v.title||'نسخه‌ی جدید در دسترس است!';
+  const b=card.querySelector('.ub');b.textContent=force?'بروزرسانی اجباری':'بروزرسانی جدید';if(!force)b.classList.add('opt');
+  const ol=card.querySelector('ol');
+  (Array.isArray(v.changes)?v.changes:[]).forEach((t,i)=>{const li=document.createElement('li'),n=document.createElement('i'),s=document.createElement('span');n.textContent=toFa(i+1);s.textContent=t;li.append(n,s);ol.append(li)});
+  if(!ol.children.length)ol.remove();
+  const go=document.createElement('button');go.className='go';go.textContent='بروزرسانی از بازار';go.onclick=openStore;card.append(go);
+  if(!force){const lt=document.createElement('button');lt.className='lt';lt.textContent='بعداً';lt.onclick=()=>{try{localStorage.setItem(SKIP_KEY,String(v.latest))}catch(e){}d.remove();shown=false};card.append(lt)}
+  else{const h=document.createElement('div');h.className='hn';h.textContent='برای ادامه باید برنامه را بروزرسانی کنید. اطلاعات بازی‌های ذخیره‌شده‌ی شما حفظ می‌شود.';card.append(h)}
+  d.append(card);document.body.append(d);
+}
+async function check(){
+  if(shown||Date.now()-lastCheck<60000)return;lastCheck=Date.now();
+  try{
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
+    const r=await fetch(VERSION_URL+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);
+    if(!r.ok)return;const v=await r.json();
+    const latest=+v.latest||0;if(latest<=APP_VERSION)return;
+    const force=!!v.force||APP_VERSION<(+v.min||0);
+    if(!force){let s='';try{s=localStorage.getItem(SKIP_KEY)}catch(e){}if(s===String(latest))return}
+    show(v,force);
+  }catch(e){/* آفلاین یا خطا: بی‌صدا رد می‌شود تا بازی قطع نشود */}
+}
+window.addEventListener('load',()=>setTimeout(check,400));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+})();
 </script>
 </body>
 </html>
